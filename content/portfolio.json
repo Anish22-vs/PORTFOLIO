@@ -1,0 +1,99 @@
+{
+  "profile": {
+    "summary": "VLSI-focused ECE student at SRM University-AP with experience in Verilog RTL, self-checking testbenches and ESP32-based IoT. Familiar with Vivado and Cadence, with an interest in Generative AI and its engineering applications. Seeking internships in VLSI verification, embedded systems or IoT.",
+    "role": "VLSI Design, Verification & Embedded Systems",
+    "location": "Guntur, Andhra Pradesh, India",
+    "email": "anishkuchipudi@gmail.com",
+    "phone": "+916303843416",
+    "displayPhone": "+91 63038 43416",
+    "github": "https://github.com/Anish22-vs",
+    "githubHandle": "Anish22-vs",
+    "linkedin": "https://www.linkedin.com/in/anish-kuchipudi-197359349/",
+    "contactSummary": "Seeking internships in VLSI design verification, embedded systems, or IoT.",
+    "footerLocation": "Guntur, India"
+  },
+  "education": {
+    "discipline": "Electronics and Communication Engineering",
+    "university": "SRM University-AP",
+    "degree": "B.Tech, Electronics and Communication Engineering (VLSI)",
+    "campus": "Amaravati",
+    "date": "2028",
+    "period": "2024–2028",
+    "cgpa": "7.6"
+  },
+  "research": [
+    {
+      "date": "2026",
+      "period": "Summer 2026",
+      "title": "Research Intern · SRM University-AP",
+      "description": "Co-developed a crop-image thresholding pipeline with a team under the guidance of Dr. Arun Kumar Yadav. Evaluated segmentation using PSNR, SSIM, and search runtime.",
+      "link": {
+        "url": "projects/crop-thresholding.html",
+        "label": "Read the research case study"
+      }
+    }
+  ],
+  "internships": [],
+  "achievements": [],
+  "toolStrip": [
+    "Verilog RTL",
+    "Xilinx Vivado",
+    "ESP32",
+    "MATLAB",
+    "Python",
+    "Icarus Verilog",
+    "Simulink",
+    "Cadence",
+    "C / Arduino C++",
+    "NumPy"
+  ],
+  "skills": [
+    {
+      "title": "RTL & verification",
+      "tools": ["Verilog HDL", "FSM design", "RTL simulation", "Self-checking testbenches", "Vivado", "Icarus Verilog", "Cadence"]
+    },
+    {
+      "title": "Embedded & IoT",
+      "tools": ["ESP32", "C / Arduino C++", "Sensor integration", "Blynk", "Firebase"]
+    },
+    {
+      "title": "Scientific computing",
+      "tools": ["Python", "MATLAB", "Simulink", "NumPy", "scikit-image"]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "hardware-tea",
+      "title": "Hardware TEA Encryption Core",
+      "github": "https://github.com/Anish22-vs/hardware-tea-encryption",
+      "accent": "tea",
+      "label": "Verilog simulation",
+      "result": "2 checks passed",
+      "note": "Encryption and decryption",
+      "description": "A 64-bit Verilog TEA core with a shared round datapath.",
+      "tools": ["Verilog", "Vivado"]
+    },
+    {
+      "slug": "smart-motor",
+      "title": "Smart Motor Monitor",
+      "github": "https://github.com/Anish22-vs/smart-motor-iot",
+      "accent": "motor",
+      "label": "ESP32 stall test",
+      "result": "130 mA",
+      "note": "Recorded motor current",
+      "description": "An ESP32 prototype for fault alerts and remote motor control.",
+      "tools": ["ESP32", "Arduino C++"]
+    },
+    {
+      "slug": "crop-thresholding",
+      "title": "Multilevel Crop Image Thresholding",
+      "github": "https://github.com/Anish22-vs/rmce-chio-crop-thresholding",
+      "accent": "crop",
+      "label": "Crop segmentation",
+      "result": "PSNR · SSIM",
+      "note": "Wheat and banana-leaf results",
+      "description": "R-MCE and CHIO selected thresholds for crop image segmentation.",
+      "tools": ["Python", "MATLAB"]
+    }
+  ]
+}

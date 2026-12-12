@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Engineering portfolio of Anish Kuchipudi. Explore Verilog RTL, ESP32 motor monitoring, and crop image segmentation research.">
+  <meta property="og:title" content="Anish Kuchipudi | VLSI and Embedded Systems">
+  <meta property="og:description" content="Engineering portfolio of Anish Kuchipudi. Explore Verilog RTL, ESP32 motor monitoring, and crop image segmentation research.">
+  <meta property="og:type" content="website">
+  <title>Anish Kuchipudi | VLSI and Embedded Systems</title>
+  <link rel="icon" href="assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home-motion.js" defer></script>
+  <script>
+  (function openHomepageAtTop(view) {
+  if (view.location.hash) return;
+  if ("scrollRestoration" in view.history) {
+    view.history.scrollRestoration = "manual";
+  }
+  view.addEventListener("pageshow", () => {
+    if (view.location.hash) return;
+    view.requestAnimationFrame(() => {
+      if (!view.location.hash) {
+        view.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    });
+  });
+})(window);
+  </script>
+</head>
+<body id="top">
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="#home" aria-current="page" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="name">
+    <div class="wrap hero-inner">
+      <p class="hero-education">{{discipline}}</p>
+      <h1 id="name">Anish <span>Kuchipudi</span></h1>
+      <p class="hero-location"><span>{{university}}</span><span class="hero-location-divider" aria-hidden="true">·</span><span>{{location}}</span></p>
+      <p class="role">{{role}}</p>
+      <p class="intro">{{summary}}</p>
+      <div class="actions hero-actions">
+        <a class="button primary" href="#projects">Explore projects</a>
+        <a class="button secondary" href="#experience">Research &amp; education</a>
+        <a class="button text-link" href="#contact">Get in touch</a>
+        <a class="button secondary" href="resume/anish-kuchipudi.pdf" download>Download résumé</a>
+      </div>
+      <div class="hero-profiles" aria-label="Professional profiles">
+        <a href="{{github}}">GitHub <span>· {{githubHandle}}</span></a>
+        <a href="{{linkedin}}">LinkedIn</a>
+      </div>
+      <a class="scroll-cue" href="#experience" aria-label="Scroll to research and education"><span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <div class="strip tools-strip" role="region" aria-label="Core tools">
+    <div class="tools-viewport">
+      <div class="tools-track">
+        <ul class="tools-group" role="list"><!-- content:tools --></ul>
+        <ul class="tools-group tools-duplicate" aria-hidden="true"><!-- content:tools --></ul>
+      </div>
+    </div>
+    <button class="tools-toggle" type="button" aria-label="Pause skills scroll" hidden>
+      <span class="tools-toggle-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="experience-title">Research &amp; education</h2>
+        <p>{{discipline}} at {{university}}, with a focus on VLSI and hands-on verification.</p>
+      </div>
+      <div class="experience-timeline">
+        <!-- content:timeline -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2><p>Explore the design, source code, and test results for each project.</p></div>
+      <div class="projects">
+        <!-- content:projects -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+      <div class="skill-grid">
+        <!-- content:skills -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certifications" aria-labelledby="certifications-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="certifications-title">Certifications</h2></div>
+      <div class="cert-list">
+        <!-- content:certifications -->
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-intro">
+        <h2 id="contact-title">Let’s work together</h2>
+        <p>{{contactSummary}}</p>
+        <p class="contact-location">{{location}}</p>
+      </div>
+      <address class="contact-details">
+        <a href="mailto:{{email}}">{{email}}</a>
+        <a href="tel:{{phone}}">{{displayPhone}}</a>
+      </address>
+      <div class="actions contact-profiles">
+        <a class="button secondary" href="{{github}}">GitHub <span>· {{githubHandle}}</span></a>
+        <a class="button secondary" href="{{linkedin}}">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>

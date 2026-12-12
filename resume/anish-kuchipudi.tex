@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=0.68in,right=0.68in,top=0.62in,bottom=0.62in]{geometry}
+\usepackage{enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\urlstyle{same}
+
+\newcommand{\resumesection}[1]{%
+  \par\addvspace{8pt}%
+  \textbf{\large #1}\par\nobreak
+  \vspace{1pt}\hrule\vspace{3pt}%
+}
+\newcommand{\repolink}[1]{%
+  \href{https://github.com/Anish22-vs/#1}{\underline{GitHub}}%
+}
+\newcommand{\project}[3]{%
+  \par\addvspace{4pt}%
+  \textbf{#1}\hfill\repolink{#2}\par\nobreak
+  \textit{#3}\par\nobreak
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{24}{28}\selectfont\bfseries KUCHIPUDI ANISH}\\[3pt]
+  Guntur, Andhra Pradesh, India \enspace\textbar\enspace
+  \href{tel:+916303843416}{+91 63038 43416} \enspace\textbar\enspace
+  \href{mailto:anishkuchipudi@gmail.com}{anishkuchipudi@gmail.com}\\[2pt]
+  \href{https://anish-kuchipudi-portfolio.vercel.app}{\underline{Portfolio}}
+  \enspace\textbar\enspace
+  \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{\underline{LinkedIn}}
+  \enspace\textbar\enspace
+  \href{https://github.com/Anish22-vs}{\underline{GitHub}}
+\end{center}
+
+\resumesection{Professional Summary}
+VLSI-focused Electronics and Communication Engineering student at SRM University-AP with
+experience in Verilog RTL, self-checking testbenches and ESP32-based IoT. Familiar with
+Xilinx Vivado and Cadence. Seeking an internship in VLSI design verification, embedded
+systems or IoT.
+
+\resumesection{Projects}
+
+\project{Hardware TEA Encryption Core}
+  {hardware-tea-encryption}{Verilog RTL, Xilinx Vivado, Icarus Verilog}
+\begin{itemize}
+  \item Co-designed a Tiny Encryption Algorithm (TEA) core that encrypts and decrypts
+    64-bit blocks with a 128-bit key. A three-state FSM reuses one round circuit across
+    32 iterations.
+  \item Fixed a decryption mismatch caused by updating the running sum too early.
+    Verified the reference ciphertext and recovered plaintext with a self-checking testbench.
+\end{itemize}
+
+\project{Smart Motor Monitor -- Remote Monitoring and Control}
+  {smart-motor-iot}{ESP32, Arduino C++, Blynk, Firebase, Expo}
+\begin{itemize}
+  \item Surveyed local users and built an ESP32 prototype to detect overload, high
+    vibration and overheating using current, acceleration and temperature sensors.
+  \item Demonstrated live readings, fault alerts and remote motor control to a local
+    motor owner. The dashboard flagged a stall at 130\,mA in a recorded test.
+\end{itemize}
+
+\resumesection{Research Experience}
+
+\project{Multilevel Thresholding of Crop Images with R-MCE and CHIO}
+  {rmce-chio-crop-thresholding}{Python, MATLAB, NumPy, scikit-image}
+Research Intern, SRM University-AP \hfill Summer 2026\par
+Faculty mentor: Dr. Arun Kumar Yadav
+\begin{itemize}
+  \item Developed a team pipeline that segments crop and leaf images by using Recursive
+    Minimum Cross Entropy (R-MCE) and the Coronavirus Herd Immunity Optimizer (CHIO).
+  \item Evaluated segmentation using PSNR, SSIM and search runtime, and documented
+    wheat and banana-leaf image results.
+\end{itemize}
+
+\resumesection{Education}
+\textbf{SRM University-AP}, Amaravati \hfill 2024--2028\\
+B.Tech in Electronics and Communication Engineering (VLSI)\\
+\textbf{Current CGPA:} 7.6
+
+\resumesection{Certifications}
+\begin{itemize}
+  \item Control Design Onramp with Simulink -- MathWorks
+  \item Simulink Onramp -- MathWorks
+\end{itemize}
+
+\resumesection{Technical Skills}
+\textbf{RTL and verification:} Verilog HDL, FSM design, RTL simulation, self-checking testbenches\\
+\textbf{Tools:} Xilinx Vivado, Icarus Verilog, Cadence, MATLAB, Simulink\\
+\textbf{Programming:} C, Python\\
+\textbf{Core concepts:} Digital electronics, CMOS VLSI, signals and systems, IoT
+
+\resumesection{Languages}
+Telugu, English, Hindi
+
+\end{document}

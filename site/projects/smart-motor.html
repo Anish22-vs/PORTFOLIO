@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="An ESP32 prototype that flags motor faults and gives operators live readings and remote controls.">
+  <meta property="og:title" content="Smart Motor Monitor | Anish Kuchipudi">
+  <meta property="og:description" content="An ESP32 prototype that flags motor faults and gives operators live readings and remote controls.">
+  <meta property="og:type" content="website">
+  <title>Smart Motor Monitor | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">Embedded systems · IoT</p>
+    <h1>Smart Motor Monitor</h1>
+    <p class="case-lede">Built and demonstrated an ESP32 prototype that measures motor current, vibration, and temperature, with live status and controls available from a phone or laptop.</p>
+    <div class="actions"><a class="button primary" href="{{projectGithub}}">View GitHub repository</a></div>
+    <ul class="tags" aria-label="Technologies"><li>ESP32</li><li>Arduino C++</li><li>Firebase</li></ul>
+  </header>
+  <div class="case-grid"><div class="case-figures"><figure class="case-media"><a href="../assets/motor-prototype.webp" aria-label="Open full-size project image"><img src="../assets/motor-prototype.webp" alt="Assembled motor monitor with ESP32, sensors, relay, and LCD"></a><figcaption>The assembled bench prototype with the ESP32, three sensors, relay, LCD, buzzer, fan, and geared motor.</figcaption></figure><figure class="case-media"><a href="../assets/motor-dashboard.webp" aria-label="Open full-size project image"><img src="../assets/motor-dashboard.webp" alt="Dashboard during a 130 mA stall alarm"></a><figcaption>Recorded overload test. The dashboard flags 130 mA current and shows a 55% health index.</figcaption></figure></div><div class="case-copy"><section class="case-section"><h2>Sensing and control</h2><p>The INA219 measures current and voltage, the MPU6050 measures acceleration, and the DHT11 reads temperature and humidity. The ESP32 drives a relay, a fan, and a buzzer.</p></section><section class="case-section"><h2>Dashboard workflow</h2><p>The local Wi-Fi dashboard shows live readings and telemetry history. The repository also includes an Expo dashboard that uses Firebase for telemetry and commands with a compatible device integration.</p></section><section class="case-section"><h2>Bench result</h2><p>In the recorded stall test, current increased from 41 mA to 130 mA, crossing the 100 mA alert threshold. The dashboard changed from 98% to 55% health. I demonstrated live readings, alerts, and remote motor control to a local motor owner.</p></section></div></div>
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="crop-thresholding.html">Multilevel Crop Image Thresholding</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
