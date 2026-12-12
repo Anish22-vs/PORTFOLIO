@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="A semester planner that combines timetable recognition, Google Classroom and adaptive practice.">
+  <meta property="og:title" content="Learnwise | Anish Kuchipudi">
+  <meta property="og:description" content="A semester planner that combines timetable recognition, Google Classroom and adaptive practice.">
+  <meta property="og:type" content="website">
+  <title>Learnwise | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">Applied AI · Education</p>
+    <h1>Learnwise</h1>
+    <p class="case-lede">I built Learnwise to answer two questions between classes. How much time do I have, and what should I practise next?</p>
+    <div class="actions"><a class="button primary" href="https://learnwise-study-planner.vercel.app/">Open Learnwise</a><a class="button" href="{{projectGithub}}">View GitHub repository</a></div>
+    <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Logistic regression</li><li>Google Classroom</li><li>PDF.js</li></ul>
+  </header>
+  <div class="case-grid">
+    <div class="case-figures">
+      <figure class="case-media"><a href="../assets/learnwise-dashboard.webp" aria-label="Enlarge dashboard screenshot"><img src="../assets/learnwise-dashboard.webp" alt="Weekly dashboard showing free periods and booked study time"></a><figcaption>The weekly dashboard separates timetable gaps from short breaks. Both screenshots use sample data.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-practice.webp" aria-label="Enlarge practice screenshot"><img src="../assets/learnwise-practice.webp" alt="Practice library with subjects and a Verilog skill"></a><figcaption>Students can practise from unit notes and create 50- or 100-mark papers.</figcaption></figure>
+    </div>
+    <div class="case-copy">
+      <section class="case-section"><h2>Planning between classes</h2><p>A student uploads a timetable and checks the recognised class times. If a free period ends at 9:50 and the next class starts at 10:00, the planner keeps the ten-minute break separate. Students can book a task, check in and mark it complete.</p></section>
+      <section class="case-section"><h2>Learning from each attempt</h2><p>I used PDF.js to extract passages for rule-based practice questions. A separate logistic regression model estimates the chance of a correct answer from question difficulty and the student’s history. It updates after each scored attempt to guide the next hint level.</p></section>
+      <section class="case-section"><h2>When does the model help?</h2><p>I compared the model with a running accuracy baseline across 30,000 simulated attempts. When success varied by topic and difficulty, the model reduced the Brier score from 0.2430 to 0.2036. Lower scores mean better predictions.</p><p>With a constant success probability, the baseline won, scoring 0.2340 against 0.2470. The experiment tested prediction quality. Measuring learning gains would require a student study.</p></section>
+    </div>
+  </div>
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="hardware-tea.html">Hardware TEA Encryption Core</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
