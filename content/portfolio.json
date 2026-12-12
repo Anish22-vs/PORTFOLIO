@@ -103,7 +103,7 @@
       "label": "Adaptive learning",
       "result": "30,000 attempts",
       "note": "Simulated across two scenarios",
-      "description": "A semester planner that turns free periods into study sessions and course notes into practice questions.",
+      "description": "Learnwise connects Google Classroom and Google Drive so students can view course PDFs and assignments in one place and schedule study tasks during free periods.",
       "tools": ["JavaScript", "Logistic regression"]
     }
   ]
