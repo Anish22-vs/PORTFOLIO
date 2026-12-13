@@ -11,6 +11,8 @@
   <title>Hardware TEA Encryption Core | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
 </head>
 <body id="top">
 
@@ -39,6 +41,15 @@
     <div class="actions"><a class="button primary" href="{{projectGithub}}">View GitHub repository</a></div>
     <ul class="tags" aria-label="Technologies"><li>Verilog</li><li>Vivado</li><li>Icarus Verilog</li></ul>
   </header>
+  <section class="signal-flow" aria-labelledby="signal-title">
+    <h2 id="signal-title">TEA round datapath</h2>
+    <ol class="signal-steps">
+      <li><strong>Block &amp; key</strong><span>64-bit input · 128-bit key</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Three-state FSM</strong><span>Load, run, finish</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Shared round circuit</strong><span>32 iterations</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Output registers</strong><span>Ciphertext or plaintext</span><i class="signal-link" aria-hidden="true"></i></li>
+    </ol>
+  </section>
   <div class="case-grid"><div class="case-figures"><figure class="case-media"><a href="../assets/tea-waveform.webp" aria-label="Open full-size project image"><img src="../assets/tea-waveform.webp" alt="Original Vivado behavioral waveform for both operations"></a><figcaption>Original Vivado capture from the Group 18 project report. The first encryption passed and the first decryption exposed the running-sum bug.</figcaption></figure><figure class="case-media"><a href="../assets/tea-architecture.webp" aria-label="Open full-size project image"><img src="../assets/tea-architecture.webp" alt="One combinational round datapath connected to registers and the control FSM"></a><figcaption>TEA architecture. A three-state FSM feeds the registered block and running sum through one combinational round.</figcaption></figure></div><div class="case-copy"><section class="case-section"><h2>Datapath and control</h2><p>The core latches the block, key, and operating mode in IDLE. A round counter drives 32 iterations in RUN. FINISH clears <code>busy</code> and pulses <code>done</code> for one clock.</p></section><section class="case-section"><h2>Debugging the decryption path</h2><p>The original Vivado round trip revealed that the running sum changed too early. I fixed the ordering so both decryption half-rounds use the current sum before subtracting DELTA.</p></section><section class="case-section"><h2>Verification result</h2><p>The corrected RTL produced the reference ciphertext <code>41EA3A0A94BAA940</code> for the all-zero vector and recovered <code>0000000000000000</code> in the Icarus Verilog testbench.</p></section></div></div>
   <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="smart-motor.html">Smart Motor Monitor</a></nav>
 </main>

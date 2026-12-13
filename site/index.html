@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home-motion.js" defer></script>
+  <script src="assets/circuit-board.js" defer></script>
+  <script src="assets/project-transitions.js" blocking="render"></script>
+  <script src="assets/portfolio-details.js" defer></script>
   <script>
   (function openHomepageAtTop(view) {
   if (view.location.hash) return;
@@ -20,9 +23,9 @@
     view.history.scrollRestoration = "manual";
   }
   view.addEventListener("pageshow", () => {
-    if (view.location.hash) return;
+    if (view.location.hash || view.document.documentElement.hasAttribute("data-project-return")) return;
     view.requestAnimationFrame(() => {
-      if (!view.location.hash) {
+      if (!view.location.hash && !view.document.documentElement.hasAttribute("data-project-return")) {
         view.scrollTo({ top: 0, left: 0, behavior: "instant" });
       }
     });
@@ -51,6 +54,7 @@
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="name">
+    <canvas class="hero-circuit" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <p class="hero-education">{{discipline}}</p>
       <h1 id="name">Anish <span>Kuchipudi</span></h1>

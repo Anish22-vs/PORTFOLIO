@@ -11,6 +11,8 @@
   <title>Smart Motor Monitor | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
 </head>
 <body id="top">
 
@@ -39,6 +41,15 @@
     <div class="actions"><a class="button primary" href="{{projectGithub}}">View GitHub repository</a></div>
     <ul class="tags" aria-label="Technologies"><li>ESP32</li><li>Arduino C++</li><li>Firebase</li></ul>
   </header>
+  <section class="signal-flow" aria-labelledby="signal-title">
+    <h2 id="signal-title">Motor monitoring path</h2>
+    <ol class="signal-steps">
+      <li><strong>Motor sensors</strong><span>Current, vibration, temperature</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>ESP32</strong><span>Sample and check thresholds</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Dashboard</strong><span>Live readings and fault alerts</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Relay control</strong><span>Remote motor on/off</span><i class="signal-link" aria-hidden="true"></i></li>
+    </ol>
+  </section>
   <div class="case-grid"><div class="case-figures"><figure class="case-media"><a href="../assets/motor-prototype.webp" aria-label="Open full-size project image"><img src="../assets/motor-prototype.webp" alt="Assembled motor monitor with ESP32, sensors, relay, and LCD"></a><figcaption>The assembled bench prototype with the ESP32, three sensors, relay, LCD, buzzer, fan, and geared motor.</figcaption></figure><figure class="case-media"><a href="../assets/motor-dashboard.webp" aria-label="Open full-size project image"><img src="../assets/motor-dashboard.webp" alt="Dashboard during a 130 mA stall alarm"></a><figcaption>Recorded overload test. The dashboard flags 130 mA current and shows a 55% health index.</figcaption></figure></div><div class="case-copy"><section class="case-section"><h2>Sensing and control</h2><p>The INA219 measures current and voltage, the MPU6050 measures acceleration, and the DHT11 reads temperature and humidity. The ESP32 drives a relay, a fan, and a buzzer.</p></section><section class="case-section"><h2>Dashboard workflow</h2><p>The local Wi-Fi dashboard shows live readings and telemetry history. The repository also includes an Expo dashboard that uses Firebase for telemetry and commands with a compatible device integration.</p></section><section class="case-section"><h2>Bench result</h2><p>In the recorded stall test, current increased from 41 mA to 130 mA, crossing the 100 mA alert threshold. The dashboard changed from 98% to 55% health. I demonstrated live readings, alerts, and remote motor control to a local motor owner.</p></section></div></div>
   <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="crop-thresholding.html">Multilevel Crop Image Thresholding</a></nav>
 </main>

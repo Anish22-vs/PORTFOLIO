@@ -49,7 +49,7 @@ function timelineEntry(entry) {
 function projectCard(project) {
   const fields = { ...project, github: https(project.github), route: 'projects/' + project.slug + '.html' };
   return render(`
-<article class="card">
+<article class="card" data-project-card="{{slug}}">
   <a class="result-preview {{accent}}" href="{{route}}" aria-label="Case study for {{title}}">
     <span class="result-label">{{label}}</span>
     <strong>{{result}}</strong>
