@@ -103,7 +103,7 @@
       "label": "Learnwise · Campus Edition",
       "result": "Adaptive practice",
       "note": "From course PDFs to timed quizzes",
-      "description": "I connected Google Classroom and Drive so students can find assignments, plan revision between classes and practise from their own PDFs. A model adjusts hints after each answer.",
+      "description": "An alternative portal for university students to access course materials, track attendance and assignments, and plan study time.",
       "tools": ["JavaScript", "Logistic regression", "PDF.js"]
     }
   ]
