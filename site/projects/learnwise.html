@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Learnwise connects Google Classroom and Google Drive so students can view course PDFs and assignments in one place and schedule study tasks during free periods.">
+  <meta name="description" content="A semester planner that connects Google Classroom and Drive with timetable-based scheduling, PDF quizzes and adaptive hints.">
   <meta property="og:title" content="Learnwise | Anish Kuchipudi">
-  <meta property="og:description" content="Learnwise connects Google Classroom and Google Drive so students can view course PDFs and assignments in one place and schedule study tasks during free periods.">
+  <meta property="og:description" content="A semester planner that connects Google Classroom and Drive with timetable-based scheduling, PDF quizzes and adaptive hints.">
   <meta property="og:type" content="website">
   <title>Learnwise | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
@@ -35,19 +35,22 @@
 <main id="main" class="wrap case">
   <a class="back" href="../#projects">All projects</a>
   <header class="case-heading">
-    <p class="kicker">Applied AI · Education</p>
+    <p class="kicker">Campus Edition · Applied AI</p>
     <h1>Learnwise</h1>
-    <p class="case-lede">I integrated Google Classroom and Google Drive into Learnwise so students can find PDFs and assignments by subject, schedule work between classes and track what they finish.</p>
+    <p class="case-lede">What can a student finish in a 50-minute gap between classes? I built Learnwise to turn that gap into a study session, from finding the right Google Classroom PDF to checking mistakes against the source.</p>
     <div class="actions"><a class="button primary" href="https://learnwise-study-planner.vercel.app/">Open Learnwise</a><a class="button" href="{{projectGithub}}">View GitHub repository</a></div>
-    <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Logistic regression</li><li>Google Classroom</li><li>PDF.js</li></ul>
+    <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Logistic regression</li><li>Google Classroom</li><li>Google Drive</li><li>PDF.js</li></ul>
   </header>
   <div class="case-grid">
     <div class="case-figures">
-      <figure class="case-media"><a href="../assets/learnwise-dashboard.webp" aria-label="Enlarge dashboard screenshot"><img src="../assets/learnwise-dashboard.webp" alt="Weekly dashboard showing free periods and booked study time"></a><figcaption>The weekly dashboard separates timetable gaps from short breaks. Both screenshots use sample data.</figcaption></figure>
-      <figure class="case-media"><a href="../assets/learnwise-practice.webp" aria-label="Enlarge practice screenshot"><img src="../assets/learnwise-practice.webp" alt="Practice library with subjects and a Verilog skill"></a><figcaption>Students can practise from unit notes and create 50- or 100-mark papers.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-dashboard.webp" aria-label="Enlarge dashboard"><img src="../assets/learnwise-dashboard.webp" alt="Dashboard showing a scheduled revision task, a 50-minute free period and the next exam"></a><figcaption>A student can use the next free period without booking over a class. All screens use sample data.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-exam.webp" aria-label="Enlarge exam centre"><img src="../assets/learnwise-exam.webp" loading="lazy" alt="Exam centre with PDF selection, quiz modes and a timer"></a><figcaption>Students select the units, question format and time limit for a mock test.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-semester.webp" aria-label="Enlarge attendance tracker"><img src="../assets/learnwise-semester.webp" loading="lazy" alt="Semester attendance by course with a personal target of 75 percent"></a><figcaption>The attendance simulator lets students try different scenarios without changing their records.</figcaption></figure>
     </div>
     <div class="case-copy">
-      <section class="case-section"><h2>Planning between classes</h2><p>A student uploads a timetable and checks the recognised class times. If a free period ends at 9:50 and the next class starts at 10:00, the planner keeps the ten-minute break separate. Students can book a task, check in and mark it complete.</p></section>
+      <section class="case-section"><h2>Planning between classes</h2><p>I integrated Google Classroom and Drive to bring assignments and course files into one workspace. Students select their subjects, upload a timetable and confirm the recognised times. The planner keeps short breaks separate from free periods and checks for scheduling conflicts.</p></section>
+      <section class="case-section"><h2>From a PDF to a mock test</h2><p>Students can take a timed quiz or create a 10-, 25-, 50- or 100-mark practice paper. The mistake notebook links missed concepts to the original passages. Ask Learnwise retrieves relevant notes and suggests open study slots for the student to confirm.</p></section>
+      <section class="case-section"><h2>Tracking a semester</h2><p>I added attendance projections and credit-weighted GPA estimates using student-entered records. The official SRM AP portal opens separately, keeping university passwords outside Learnwise.</p></section>
       <section class="case-section"><h2>Learning from each attempt</h2><p>I used PDF.js to extract passages for rule-based practice questions. A separate logistic regression model estimates the chance of a correct answer from question difficulty and the student’s history. It updates after each scored attempt to guide the next hint level.</p></section>
       <section class="case-section"><h2>When does the model help?</h2><p>I compared the model with a running accuracy baseline across 30,000 simulated attempts. When success varied by topic and difficulty, the model reduced the Brier score from 0.2430 to 0.2036. Lower scores mean better predictions.</p><p>With a constant success probability, the baseline won, scoring 0.2340 against 0.2470. The experiment tested prediction quality. Measuring learning gains would require a student study.</p></section>
     </div>
@@ -60,3 +63,4 @@
 </footer>
 </body>
 </html>
+

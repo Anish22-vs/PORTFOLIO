@@ -100,11 +100,11 @@
       "title": "Learnwise",
       "github": "https://github.com/Anish22-vs/PERSONALIZED-LEARNING-",
       "accent": "learnwise",
-      "label": "Adaptive learning",
-      "result": "30,000 attempts",
-      "note": "Simulated across two scenarios",
-      "description": "Learnwise connects Google Classroom and Google Drive so students can view course PDFs and assignments in one place and schedule study tasks during free periods.",
-      "tools": ["JavaScript", "Logistic regression"]
+      "label": "Learnwise · Campus Edition",
+      "result": "Adaptive practice",
+      "note": "From course PDFs to timed quizzes",
+      "description": "I connected Google Classroom and Drive so students can find assignments, plan revision between classes and practise from their own PDFs. A model adjusts hints after each answer.",
+      "tools": ["JavaScript", "Logistic regression", "PDF.js"]
     }
   ]
 }
