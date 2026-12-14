@@ -103,8 +103,8 @@
       "label": "Learnwise · Campus Edition",
       "result": "Adaptive practice",
       "note": "From course PDFs to timed quizzes",
-      "description": "An alternative portal for university students to access course materials, track attendance and assignments, and plan study time.",
-      "tools": ["JavaScript", "Logistic regression", "PDF.js"]
+      "description": "A study planner that brings Google Classroom assignments and Drive PDFs together so students can plan free periods and practise with quizzes.",
+      "tools": ["JavaScript", "Logistic regression", "PDF.js", "Tesseract.js"]
     }
   ]
 }

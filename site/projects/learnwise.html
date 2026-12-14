@@ -37,20 +37,21 @@
   <header class="case-heading">
     <p class="kicker">Campus Edition · Applied AI</p>
     <h1>Learnwise</h1>
-    <p class="case-lede">An alternative portal for university students to access course materials, track attendance and assignments, and plan study time.</p>
+    <p class="case-lede">A study planner that brings Google Classroom assignments and Drive PDFs together so students can plan free periods and practise with quizzes.</p>
     <div class="actions"><a class="button primary" href="https://learnwise-study-planner.vercel.app/">Open Learnwise</a><a class="button" href="{{projectGithub}}">View GitHub repository</a></div>
-    <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Logistic regression</li><li>Google Classroom</li><li>Google Drive</li><li>PDF.js</li></ul>
+    <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Logistic regression</li><li>Google Classroom</li><li>Google Drive</li><li>PDF.js</li><li>Tesseract.js</li></ul>
   </header>
   <div class="case-grid">
     <div class="case-figures">
-      <figure class="case-media"><a href="../assets/learnwise-dashboard.webp" aria-label="Enlarge dashboard"><img src="../assets/learnwise-dashboard.webp" alt="Dashboard showing a scheduled revision task, a 50-minute free period and the next exam"></a><figcaption>A student can use the next free period without booking over a class. All screens use sample data.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-dashboard.webp" aria-label="Enlarge dashboard"><img src="../assets/learnwise-dashboard.webp" alt="Study dashboard with a revision session, weekly planner and course files"></a><figcaption>A student can use the next free period without booking over a class. All screens use sample data.</figcaption></figure>
       <figure class="case-media"><a href="../assets/learnwise-exam.webp" aria-label="Enlarge exam centre"><img src="../assets/learnwise-exam.webp" loading="lazy" alt="Exam centre with PDF selection, quiz modes and a timer"></a><figcaption>Students select the units, question format and time limit for a mock test.</figcaption></figure>
-      <figure class="case-media"><a href="../assets/learnwise-semester.webp" aria-label="Enlarge attendance tracker"><img src="../assets/learnwise-semester.webp" loading="lazy" alt="Semester attendance by course with a personal target of 75 percent"></a><figcaption>The attendance simulator lets students try different scenarios without changing their records.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-tracker.webp" aria-label="Enlarge Academic Tracker"><img src="../assets/learnwise-tracker.webp" loading="lazy" alt="Optional Academic Tracker with no records yet"></a><figcaption>Students decide whether to add attendance or grades.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/learnwise-review.webp" aria-label="Enlarge screenshot review"><img src="../assets/learnwise-review.webp" loading="lazy" alt="Two rows extracted from a sample attendance screenshot, ready for review"></a><figcaption>Students check each row against the screenshot before saving.</figcaption></figure>
     </div>
     <div class="case-copy">
       <section class="case-section"><h2>Planning between classes</h2><p>I integrated Google Classroom and Drive to bring assignments and course files into one workspace. Students select their subjects, upload a timetable and confirm the recognised times. The planner keeps short breaks separate from free periods and checks for scheduling conflicts.</p></section>
       <section class="case-section"><h2>From a PDF to a mock test</h2><p>Students can take a timed quiz or create a 10-, 25-, 50- or 100-mark practice paper. The mistake notebook links missed concepts to the original passages. Ask Learnwise retrieves relevant notes and suggests open study slots for the student to confirm.</p></section>
-      <section class="case-section"><h2>Tracking a semester</h2><p>I added attendance projections and credit-weighted GPA estimates using student-entered records. The official SRM AP portal opens separately, keeping university passwords outside Learnwise.</p></section>
+      <section class="case-section"><h2>Optional academic tracking</h2><p>I used Tesseract.js to read attendance and grades from screenshots in the browser. Students can correct each row before saving it to their private Drive planner. Learnwise estimates attendance and credit-weighted GPA only from records the student adds. It has no automatic connection to university records.</p></section>
       <section class="case-section"><h2>Learning from each attempt</h2><p>I used PDF.js to extract passages for rule-based practice questions. A separate logistic regression model estimates the chance of a correct answer from question difficulty and the student’s history. It updates after each scored attempt to guide the next hint level.</p></section>
       <section class="case-section"><h2>When does the model help?</h2><p>I compared the model with a running accuracy baseline across 30,000 simulated attempts. When success varied by topic and difficulty, the model reduced the Brier score from 0.2430 to 0.2036. Lower scores mean better predictions.</p><p>With a constant success probability, the baseline won, scoring 0.2340 against 0.2470. The experiment tested prediction quality. Measuring learning gains would require a student study.</p></section>
     </div>
@@ -63,4 +64,3 @@
 </footer>
 </body>
 </html>
-
