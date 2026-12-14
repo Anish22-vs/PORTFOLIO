@@ -325,27 +325,6 @@
   #certifications .cert-featured .cert-details { align-content: center; }
 }
 
-.hero-circuit {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .9;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at 68% 54%, #000 27%, #000d 52%, transparent 83%);
-}
-
-@media (max-width: 700px) {
-  .hero-circuit {
-    opacity: .74;
-    mask-image: radial-gradient(ellipse at 57% 50%, #000 32%, #000d 57%, transparent 89%);
-  }
-}
-
-.hero .role,
-.hero .intro { text-shadow: 0 1px .38rem #0b0c0e, 0 0 .8rem #0b0c0e; }
-
 .nav:has(.nav-highlight) { position: relative; isolation: isolate; }
 .nav-highlight {
   position: absolute;
