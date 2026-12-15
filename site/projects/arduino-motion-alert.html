@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Arduino Uno motion alert using a PIR sensor, an arm switch, LED indication and a non-blocking buzzer.">
-  <meta property="og:title" content="Arduino Motion Alert | Anish Kuchipudi">
-  <meta property="og:description" content="Arduino Uno motion alert using a PIR sensor, an arm switch, LED indication and a non-blocking buzzer.">
+  <meta name="description" content="An Arduino Uno bench prototype with an arm switch, PIR sensing, a local alert and numbered elapsed-time motion events.">
+  <meta property="og:title" content="After-Hours Lab Motion Monitor | Anish Kuchipudi">
+  <meta property="og:description" content="An Arduino Uno bench prototype with an arm switch, PIR sensing, a local alert and numbered elapsed-time motion events.">
   <meta property="og:type" content="website">
-  <title>Arduino Motion Alert | Anish Kuchipudi</title>
+  <title>After-Hours Lab Motion Monitor | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/project-transitions.js" blocking="render"></script>
@@ -36,8 +36,8 @@
   <a class="back" href="../#projects">All projects</a>
   <header class="case-heading">
     <p class="kicker">Embedded systems · Arduino Uno</p>
-    <h1>Arduino Motion Alert</h1>
-    <p class="case-lede">A tabletop Arduino prototype that senses motion while armed, turns on a green LED, and issues one short buzzer pulse per confirmed event.</p>
+    <h1>After-Hours Lab Motion Monitor</h1>
+    <p class="case-lede">A tabletop Arduino prototype for recording motion after closing. While armed, it turns on a green LED, sounds one short buzzer pulse, and logs a numbered event with elapsed time.</p>
     <div class="actions"><a class="button primary" href="{{projectGithub}}#how-it-works">View flowchart and code</a><a class="button" href="{{projectGithub}}">GitHub repository</a></div>
     <ul class="tags" aria-label="Technologies"><li>Arduino Uno</li><li>C++</li><li>PIR sensor</li><li>Serial Monitor</li><li>millis()</li></ul>
   </header>
@@ -45,11 +45,13 @@
     <div class="case-figures">
       <figure class="case-media"><a href="../assets/arduino-motion-hardware.jpg" aria-label="Enlarge the Arduino wiring photo"><img src="../assets/arduino-motion-hardware.jpg" width="1536" height="864" alt="Arduino Uno connected to a PIR sensor, piezo buzzer, and illuminated green breadboard LED"></a><figcaption>Bench build with the PIR sensor and buzzer connected and the green LED lit.</figcaption></figure>
       <figure class="case-media"><a href="../assets/arduino-motion-serial.jpg" aria-label="Enlarge Serial Monitor results"><img src="../assets/arduino-motion-serial.jpg" width="1600" height="742" loading="lazy" alt="Arduino sketch and Serial Monitor recording motion and idle transitions"></a><figcaption>Serial output recording confirmed motion, one beep command, and return to idle.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/arduino-motion-event-log.jpg" aria-label="Enlarge timestamped event results"><img src="../assets/arduino-motion-event-log.jpg" width="1600" height="823" loading="lazy" alt="Serial Monitor showing motion Events 11 through 15 with elapsed timestamps"></a><figcaption>Numbered motion alerts separated by idle states. The timestamp is seconds since startup.</figcaption></figure>
     </div>
     <div class="case-copy">
+      <section class="case-section"><h2>The problem</h2><p>A lab assistant may not hear a buzzer from another room. This bench prototype gives a local alert and records each confirmed motion event in Serial Monitor for review while connected. It does not identify people or replace a security alarm.</p></section>
       <section class="case-section"><h2>From Blink to a sensor input</h2><p>I started by testing LED timing on D13. I added a jumper as a manual input, then used a PIR sensor on D2 to drive the light. I kept the jumper on D4 as the arm/disarm control.</p></section>
       <section class="case-section"><h2>Filtering and buzzer timing</h2><p>The firmware requires 200 ms of steady motion signal before it triggers. The LED stays on until the PIR has reported idle for two seconds. The buzzer pulse uses millis() so the Uno can still read the arm switch while it sounds.</p></section>
-      <section class="case-section"><h2>What I tested</h2><p>I checked switch states and repeated motion-to-idle transitions in Serial Monitor. The captured run shows one beep command per logged event. The screenshot records the firmware command, not the audio or its measured duration.</p></section>
+      <section class="case-section"><h2>What I tested</h2><p>I checked switch states and repeated motion-to-idle transitions in Serial Monitor. The captured run shows one beep command per logged event. The screenshot records the firmware command, not the audio or its measured duration. The timestamp capture also shows Events 11–15 in sequence, separated by idle states. The Uno uses elapsed time, not wall-clock time, and does not save the log across restarts.</p></section>
     </div>
   </div>
   <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="smart-motor.html">Smart Motor Monitor</a></nav>

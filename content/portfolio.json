@@ -112,13 +112,13 @@
     },
     {
       "slug": "arduino-motion-alert",
-      "title": "Arduino Motion Alert",
+      "title": "After-Hours Lab Motion Monitor",
       "github": "https://github.com/Anish22-vs/arduino-projects",
       "accent": "arduino",
       "label": "Arduino Uno · Embedded prototype",
-      "result": "One pulse per motion event",
-      "note": "PIR sensing, LED and buzzer",
-      "description": "A motion alert with manual arm/disarm, a green LED, and a non-blocking buzzer. Built from a basic LED Blink and documented with hardware photos and Serial Monitor tests.",
+      "result": "One alert per motion event",
+      "note": "Local LED and buzzer · Numbered serial log",
+      "description": "A bench prototype for monitoring movement in a lab after closing. It combines manual arm/disarm, a PIR sensor, a non-blocking buzzer, and timestamped serial events.",
       "tools": [
         "Arduino Uno",
         "C++",
