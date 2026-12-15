@@ -112,13 +112,13 @@
     },
     {
       "slug": "arduino-motion-alert",
-      "title": "After-Hours Lab Motion Monitor",
+      "title": "Service Counter Arrival Alert",
       "github": "https://github.com/Anish22-vs/arduino-projects",
       "accent": "arduino",
       "label": "Arduino Uno · Embedded prototype",
-      "result": "One alert per motion event",
-      "note": "Local LED and buzzer · Numbered serial log",
-      "description": "A bench prototype for monitoring movement in a lab after closing. It combines manual arm/disarm, a PIR sensor, a non-blocking buzzer, and timestamped serial events.",
+      "result": "One beep per motion event",
+      "note": "Camera-free · Numbered serial alerts",
+      "description": "An Arduino prototype for staff who can’t always see the counter. It uses PIR motion sensing, a local LED and buzzer, and numbered serial events.",
       "tools": [
         "Arduino Uno",
         "C++",
