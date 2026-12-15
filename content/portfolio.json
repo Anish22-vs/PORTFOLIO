@@ -170,6 +170,21 @@
         "Simulink",
         "Control System Toolbox"
       ]
+    },
+    {
+      "slug": "socket-programming",
+      "title": "Socket Programming in Python",
+      "github": "https://github.com/Anish22-vs/SOCKET-PROGRAMMING-",
+      "accent": "learnwise",
+      "label": "Python · Networking",
+      "result": "TCP & UDP",
+      "note": "Local message exchange and threaded clients",
+      "description": "A second-year Python project covering TCP request and response, UDP datagrams, and a thread-per-client TCP server.",
+      "tools": [
+        "Python",
+        "socket",
+        "threading"
+      ]
     }
   ]
 }

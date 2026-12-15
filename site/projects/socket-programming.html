@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="A second-year Python networking project exploring TCP, UDP, and a thread-per-client server on localhost.">
+  <meta property="og:title" content="Socket Programming in Python | Anish Kuchipudi">
+  <meta property="og:description" content="A second-year Python networking project exploring TCP, UDP, and a thread-per-client server on localhost.">
+  <meta property="og:type" content="website">
+  <title>Socket Programming in Python | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">Python networking · Second-year project</p>
+    <h1>Socket Programming in Python</h1>
+    <p class="case-lede">I used Python’s standard library to compare a TCP request and reply with a UDP datagram and to explore how a TCP server can assign each client connection its own thread.</p>
+    <div class="actions"><a class="button primary" href="{{projectGithub}}">View GitHub repository</a></div>
+    <ul class="tags" aria-label="Technologies"><li>Python</li><li>socket</li><li>threading</li></ul>
+  </header>
+
+  <section class="signal-flow" aria-labelledby="signal-title">
+    <h2 id="signal-title">TCP request and reply</h2>
+    <ol class="signal-steps">
+      <li><strong>Listen</strong><span>The server binds to localhost</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Connect</strong><span>The client opens a TCP connection</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Send</strong><span>The client sends a greeting</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Reply</strong><span>The server acknowledges it</span><i class="signal-link" aria-hidden="true"></i></li>
+    </ol>
+  </section>
+
+  <div class="case-grid case-section">
+    <div>
+      <section class="case-section">
+        <h2>UDP datagram</h2>
+        <p>The client sends a single message with <code>sendto()</code> without opening a connection. The server reads the datagram and sender address with <code>recvfrom()</code>.</p>
+      </section>
+      <section class="case-section">
+        <h2>Threaded TCP server</h2>
+        <p>The server starts a separate worker for each connection. In a local test, two clients each received a reply. The default demo starts one client so it can run and exit on its own.</p>
+      </section>
+    </div>
+    <div>
+      <section class="case-section">
+        <h2>Run the demo</h2>
+        <p>Run <code>python main.py</code> to see each exchange in the terminal. The script uses the Python standard library and runs on localhost.</p>
+      </section>
+      <section class="case-section">
+        <h2>SSL illustration</h2>
+        <p>The final step prints a simulated SSL message. The socket exchanges use plaintext.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="case-section" aria-labelledby="screenshots-title">
+    <h2 id="screenshots-title">Code and output screenshots</h2>
+    <div class="case-grid">
+      <div class="case-figures">
+        <figure class="case-media">
+          <a href="../assets/socket-programming/full-output.webp">
+            <img src="../assets/socket-programming/full-output.webp" width="1920" height="893" alt="Programiz console showing the TCP reply, UDP datagram, threaded TCP response, and simulated SSL message" loading="lazy">
+          </a>
+          <figcaption>Complete demo output in Programiz.</figcaption>
+        </figure>
+        <figure class="case-media">
+          <a href="../assets/socket-programming/code-and-output.webp">
+            <img src="../assets/socket-programming/code-and-output.webp" width="1920" height="893" alt="Python TCP server code beside the console, with the recording controls visible" loading="lazy">
+          </a>
+          <figcaption>TCP server code and console output.</figcaption>
+        </figure>
+      </div>
+      <div class="case-figures">
+        <figure class="case-media">
+          <a href="../assets/socket-programming/tcp-server-code.webp">
+            <img src="../assets/socket-programming/tcp-server-code.webp" width="1920" height="893" alt="Python TCP client and UDP server code beside the console" loading="lazy">
+          </a>
+          <figcaption>TCP client and UDP server code.</figcaption>
+        </figure>
+        <figure class="case-media">
+          <a href="../assets/socket-programming/udp-and-multi-client-code.webp">
+            <img src="../assets/socket-programming/udp-and-multi-client-code.webp" width="1920" height="893" alt="Console with the received UDP datagram and the threaded TCP server reply" loading="lazy">
+          </a>
+          <figcaption>UDP datagram and threaded TCP results.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="pid-controller.html">DC Motor Speed Control with PID</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
