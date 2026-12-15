@@ -523,3 +523,9 @@ html:has(.media-viewer[open]) { overflow: hidden; }
   15%, 80% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--signal-x), var(--signal-y)); }
 }
+
+.result-preview.arduino {
+  background: linear-gradient(90deg, #071711f5 0%, #071711da 43%, #07171153 100%), url("arduino-motion-hardware.jpg") center 56% / cover no-repeat;
+  color: #f2fff1;
+}
+.result-preview.arduino .result-label, .result-preview.arduino .result-note { color: #e1f6e8; }
