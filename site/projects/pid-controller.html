@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="A second-year control systems project that uses MATLAB and Simulink to study DC motor speed tracking with PID feedback.">
+  <meta property="og:title" content="DC Motor Speed Control with PID | Anish Kuchipudi">
+  <meta property="og:description" content="A second-year control systems project that uses MATLAB and Simulink to study DC motor speed tracking with PID feedback.">
+  <meta property="og:type" content="website">
+  <title>DC Motor Speed Control with PID | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">Control systems · Semester 4 team project</p>
+    <h1>DC Motor Speed Control with PID</h1>
+    <p class="case-lede">We modeled a DC motor and used PID feedback to make its simulated speed follow a reference. I contributed the MATLAB code and simulation outputs for our ECE 207 Control Systems project at SRM University-AP.</p>
+    <div class="actions"><a class="button primary" href="{{projectGithub}}">View GitHub repository</a></div>
+    <ul class="tags" aria-label="Technologies"><li>MATLAB</li><li>Simulink</li><li>Control System Toolbox</li></ul>
+  </header>
+
+  <section class="signal-flow" aria-labelledby="signal-title">
+    <h2 id="signal-title">Speed control loop</h2>
+    <ol class="signal-steps">
+      <li><strong>Speed reference</strong><span>Set the target speed</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Speed error</strong><span>Subtract the feedback speed</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>PID controller</strong><span>Adjust the modeled motor input</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>DC motor model</strong><span>Return speed to the feedback loop</span><i class="signal-link" aria-hidden="true"></i></li>
+    </ol>
+  </section>
+
+  <div class="case-grid">
+    <div class="case-figures">
+      <figure class="case-media">
+        <a href="../assets/pid-controller-scope.webp" aria-label="Open the full Simulink scope waveform">
+          <img src="../assets/pid-controller-scope.webp" width="768" height="443" alt="Simulink scope showing motor speed rising, briefly overshooting, and settling near 1">
+        </a>
+        <figcaption>Simulink scope output from the course report. The response briefly overshoots and settles near the target.</figcaption>
+      </figure>
+      <figure class="case-media">
+        <a href="../assets/pid-controller-analysis.webp" aria-label="Open the full MATLAB analysis plots">
+          <img src="../assets/pid-controller-analysis.webp" width="1536" height="1024" alt="MATLAB analysis with root locus, Bode plot, a with-and-without PID comparison, and the controlled step response" loading="lazy">
+        </a>
+        <figcaption>MATLAB analysis from the course report. The blue PID trace settles near the reference.</figcaption>
+      </figure>
+    </div>
+    <div class="case-copy">
+      <section class="case-section">
+        <h2>Model and tuning</h2>
+        <p>I built the motor transfer function from rotor inertia, damping, motor constant, armature resistance, and inductance. MATLAB’s <code>pidtune</code> selected the controller gains.</p>
+      </section>
+      <section class="case-section">
+        <h2>Simulation result</h2>
+        <p>The PID response showed small overshoot and settled near the target, while the baseline without PID settled well below it. The root locus and Bode plots characterized the motor plant.</p>
+      </section>
+    </div>
+  </div>
+
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="smart-motor.html">Smart Motor Monitor</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>

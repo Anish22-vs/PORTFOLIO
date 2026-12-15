@@ -155,6 +155,21 @@
         "PDF.js",
         "Tesseract.js"
       ]
+    },
+    {
+      "slug": "pid-controller",
+      "title": "DC Motor Speed Control with PID",
+      "github": "https://github.com/Anish22-vs/PID-CONTROLLER-",
+      "accent": "motor",
+      "label": "Control systems · Simulation",
+      "result": "PID speed tracking",
+      "note": "Small overshoot, settles near the target",
+      "description": "A second-year team project that modeled and simulated DC motor speed control with PID feedback.",
+      "tools": [
+        "MATLAB",
+        "Simulink",
+        "Control System Toolbox"
+      ]
     }
   ]
 }
