@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="A semiconductor shipment inspection console combining supplier history, sensor drift, and active quality policies.">
+  <meta property="og:title" content="ScarTrace | Anish Kuchipudi">
+  <meta property="og:description" content="A semiconductor shipment inspection console combining supplier history, sensor drift, and active quality policies.">
+  <meta property="og:type" content="website">
+  <title>ScarTrace | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">HackWithHyderabad 4.0 · Team project</p>
+    <h1>ScarTrace</h1>
+    <p class="case-lede">A semiconductor shipment inspection console that brings supplier incidents, wafer telemetry, and active quality policies into one decision. It compares a routine check with a history-aware inspection and gives engineers the evidence for a hold, review, or release.</p>
+    <div class="actions">
+      <a class="button primary" href="https://scartrace.vercel.app">Open live demo</a>
+      <a class="button" href="{{projectGithub}}">View GitHub repository</a>
+    </div>
+    <ul class="tags" aria-label="Technologies and AI skills">
+      <li>Agentic AI</li>
+      <li>Multi-Agent Orchestration</li>
+      <li>LLM Integration</li>
+      <li>Agent Memory</li>
+      <li>Next.js</li>
+      <li>FastAPI</li>
+      <li>SQLite</li>
+      <li>Hindsight</li>
+      <li>UCI SECOM</li>
+    </ul>
+  </header>
+
+  <section class="signal-flow" aria-labelledby="signal-title">
+    <h2 id="signal-title">Shipment inspection workflow</h2>
+    <ol class="signal-steps">
+      <li><strong>Intake</strong><span>Select a shipment or upload a certificate</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Gather evidence</strong><span>Check supplier history and sensor drift</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Apply active policy</strong><span>Enforce the required inspection tests</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>Review verdict</strong><span>Record the engineer’s final decision</span><i class="signal-link" aria-hidden="true"></i></li>
+    </ol>
+  </section>
+
+  <div class="case-grid case-section">
+    <div>
+      <section class="case-section">
+        <h2>What we built</h2>
+        <p>Hindsight retrieves supplier context. A deterministic policy gate evaluates effective dates and superseded rules, so the active inspection requirement takes precedence. The console shows what changes when shipment history is included.</p>
+      </section>
+      <section class="case-section">
+        <h2>Safeguards in the prototype</h2>
+        <p>The memory pipeline redacts recognised patterns such as email addresses and API keys before retention. If required context is unavailable, the inspection can escalate to review. The FastAPI backend records feedback and queues failed Hindsight synchronisation for retry.</p>
+      </section>
+    </div>
+    <div>
+      <section class="case-section">
+        <h2>Calibration results</h2>
+        <p><strong>25 of 25</strong> synthetic shipment verdicts matched the expected outcome, including all <strong>5 negative controls</strong>. The baseline and history-aware verdicts differed in <strong>20 of 25</strong> cases.</p>
+      </section>
+      <section class="case-section">
+        <h2>Telemetry data</h2>
+        <p>The source <a href="https://archive.ics.uci.edu/dataset/179/secom">UCI SECOM dataset</a> contains 1,567 semiconductor manufacturing records and 590 sensor features. The shipment and supplier examples are synthetic.</p>
+      </section>
+      <section class="case-section">
+        <h2>Disaster recovery</h2>
+        <p>A local SQLite backup restored successfully into a fresh database, with an integrity check and all five application tables matching. For production, the plan is encrypted backups, point-in-time recovery, and regular restore drills.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="case-section" aria-labelledby="shipment-walkthrough">
+    <h2 id="shipment-walkthrough">Shipment inspection walkthrough</h2>
+    <p>Follow one synthetic shipment through the live ScarTrace demo. The web demo generates its specialist trace in the cloud engine.</p>
+    <ol class="case-walkthrough" role="list">
+      <li>
+        <figure class="case-media">
+          <a href="../assets/scartrace/01-shipment-intake.webp">
+            <img src="../assets/scartrace/01-shipment-intake.webp" width="1128" height="490" loading="lazy" alt="Step 1 shows the uploaded sample certificate and its detected lot, supplier, and quantity.">
+          </a>
+          <figcaption><strong>1. Upload and identify the lot</strong> ScarTrace identified the supplier, lot KP-261218-L3, and 12,000 MOSFETs from the synthetic certificate of conformance.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="case-media">
+          <a href="../assets/scartrace/02-history-and-policy.webp">
+            <img src="../assets/scartrace/02-history-and-policy.webp" width="1128" height="770" loading="lazy" alt="Step 2 places the routine RELEASE beside the history-aware HOLD and shows the missing thermal stress test.">
+          </a>
+          <figcaption><strong>2. Compare the two verdicts</strong> The routine check showed RELEASE. ScarTrace recommended HOLD after matching supplier history, elevated sensor readings, and active rule POL-002, which requires a 72-hour thermal stress screen.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="case-media">
+          <a href="../assets/scartrace/03-human-sign-off.webp">
+            <img src="../assets/scartrace/03-human-sign-off.webp" width="1128" height="287" loading="lazy" alt="Step 3 shows the confirmed HOLD and the Run 5-Agent Band Check control.">
+          </a>
+          <figcaption><strong>3. Record the human decision</strong> I confirmed HOLD for the test lot. The demo then enabled the five-specialist check.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="case-media">
+          <a href="../assets/scartrace/04-specialists-running.webp">
+            <img src="../assets/scartrace/04-specialists-running.webp" width="1128" height="695" loading="lazy" alt="Step 4 is shown in progress with completed, active, and waiting specialist cards.">
+          </a>
+          <figcaption><strong>4. Watch the specialists review</strong> The screen shows the handoff from document intake to sensor checks, supplier history, policy validation, and final quality review.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="case-media">
+          <a href="../assets/scartrace/05-team-verdict.webp">
+            <img src="../assets/scartrace/05-team-verdict.webp" width="1128" height="800" loading="lazy" alt="The completed review shows five specialist summaries and a final HOLD verdict.">
+          </a>
+          <figcaption><strong>5. Read the final outcome</strong> All five specialist summaries completed, and the team verdict remained HOLD. The required thermal stress screen was still outstanding.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="case-section" aria-labelledby="screenshots">
+    <h2 id="screenshots">Live demo screenshots</h2>
+    <div class="projects">
+      <div>
+        <figure class="case-media">
+          <a href="../assets/scartrace/inspection-console.webp">
+            <img src="../assets/scartrace/inspection-console.webp" width="1440" height="960" loading="lazy" alt="ScarTrace inspection console with shipment document upload, sample lots, and inspection depth controls">
+          </a>
+          <figcaption>Shipment intake and inspection options.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <figure class="case-media">
+          <a href="../assets/scartrace/supplier-history.webp">
+            <img src="../assets/scartrace/supplier-history.webp" width="1440" height="960" loading="lazy" alt="ScarTrace supplier view tracing a vendor to its parent group and factory line, with defect reports and active quality rules">
+          </a>
+          <figcaption>Supplier history, defect reports, and active rules.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <figure class="case-media">
+          <a href="../assets/scartrace/benchmark.webp">
+            <img src="../assets/scartrace/benchmark.webp" width="1440" height="960" loading="lazy" alt="ScarTrace benchmark dashboard showing 25 of 25 expected synthetic verdicts and 5 of 5 clean controls">
+          </a>
+          <figcaption>Synthetic calibration results and follow-up ratings.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>

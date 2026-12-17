@@ -254,6 +254,16 @@ h1, h2, h3 { text-wrap: balance; }
 .case-heading .actions { margin-top: 1.1rem; }
 .case-heading .tags { margin-bottom: 0; }
 .case-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: start; }
+.case-walkthrough {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case-walkthrough .case-media img { aspect-ratio: 16 / 10; height: auto; }
+.case-walkthrough figcaption strong { display: block; margin-bottom: .2rem; color: var(--text); }
 .case-media { overflow: hidden; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
 .case-media + .case-media { margin-top: 1rem; }
 .case-media a { display: block; }
