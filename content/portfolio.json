@@ -90,7 +90,7 @@
       "label": "HackWithHyderabad 4.0 · Supply-chain quality",
       "result": "25 of 25 matched",
       "note": "Synthetic shipment calibration",
-      "description": "A team-built inspection console that flags risky semiconductor shipments using supplier history, sensor drift, and active quality policies.",
+      "description": "An inspection console that flags risky semiconductor shipments using supplier history, sensor drift, and active quality policies.",
       "tools": [
         "Agentic AI",
         "Next.js",
