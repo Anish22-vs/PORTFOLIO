@@ -1,7 +1,8 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[a4paper,left=0.68in,right=0.68in,top=0.62in,bottom=0.62in]{geometry}
+\usepackage{microtype}
+\usepackage[a4paper,left=0.68in,right=0.68in,top=0.58in,bottom=0.58in]{geometry}
 \usepackage{enumitem}
 \usepackage[unicode,hidelinks]{hyperref}
 \input{glyphtounicode}
@@ -14,23 +15,23 @@
 \urlstyle{same}
 
 \newcommand{\resumesection}[1]{%
-  \par\addvspace{8pt}%
+  \par\addvspace{6pt}%
   \textbf{\large #1}\par\nobreak
-  \vspace{1pt}\hrule\vspace{3pt}%
+  \vspace{1pt}\hrule\vspace{2pt}%
 }
 \newcommand{\repolink}[1]{%
-  \href{https://github.com/Anish22-vs/#1}{\underline{GitHub}}%
+  \href{#1}{\underline{GitHub}}%
 }
 \newcommand{\project}[3]{%
-  \par\addvspace{4pt}%
+  \par\addvspace{3pt}%
   \textbf{#1}\hfill\repolink{#2}\par\nobreak
   \textit{#3}\par\nobreak
 }
 
 \begin{document}
 
-\begin{center}
-  {\fontsize{24}{28}\selectfont\bfseries KUCHIPUDI ANISH}\\[3pt]
+{\centering
+  {\fontsize{22}{26}\selectfont\bfseries KUCHIPUDI ANISH}\\[3pt]
   Guntur, Andhra Pradesh, India \enspace\textbar\enspace
   \href{tel:+916303843416}{+91 63038 43416} \enspace\textbar\enspace
   \href{mailto:anishkuchipudi@gmail.com}{anishkuchipudi@gmail.com}\\[2pt]
@@ -39,7 +40,7 @@
   \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{\underline{LinkedIn}}
   \enspace\textbar\enspace
   \href{https://github.com/Anish22-vs}{\underline{GitHub}}
-\end{center}
+\par}
 
 \resumesection{Professional Summary}
 VLSI-focused ECE student at SRM University-AP with experience in Verilog RTL, self-checking testbenches and ESP32-based IoT. Familiar with Vivado and Cadence, with an
@@ -48,8 +49,18 @@ VLSI verification, embedded systems or IoT.
 
 \resumesection{Projects}
 
+\project{ScarTrace -- Semiconductor Supply-Chain Inspection}
+  {https://github.com/Scartrace/scartrace}
+  {Agentic AI, Hindsight, Next.js, FastAPI, SQLite}
+\begin{itemize}
+  \item Integrated supplier history, SECOM sensor drift and active policy rules
+    into a semiconductor shipment inspection workflow with human sign-off.
+  \item Matched 25/25 expected verdicts on synthetic shipments versus 5/25 with
+    routine checks alone, flagging all 20 risk cases and clearing all 5 clean controls.
+\end{itemize}
+
 \project{Hardware TEA Encryption Core}
-  {hardware-tea-encryption}{Verilog RTL, Xilinx Vivado, Icarus Verilog}
+  {https://github.com/Anish22-vs/hardware-tea-encryption}{Verilog RTL, Xilinx Vivado, Icarus Verilog}
 \begin{itemize}
   \item Co-designed a Tiny Encryption Algorithm (TEA) core that encrypts and decrypts
     64-bit blocks with a 128-bit key. A three-state FSM reuses one round circuit across
@@ -59,7 +70,7 @@ VLSI verification, embedded systems or IoT.
 \end{itemize}
 
 \project{Smart Motor Monitor -- Remote Monitoring and Control}
-  {smart-motor-iot}{ESP32, Arduino C++, Blynk, Firebase, Expo}
+  {https://github.com/Anish22-vs/smart-motor-iot}{ESP32, Arduino C++, Blynk, Firebase, Expo}
 \begin{itemize}
   \item Surveyed local users and built an ESP32 prototype to detect overload, high
     vibration and overheating using current, acceleration and temperature sensors.
@@ -70,7 +81,7 @@ VLSI verification, embedded systems or IoT.
 \resumesection{Research Experience}
 
 \project{Multilevel Thresholding of Crop Images with R-MCE and CHIO}
-  {rmce-chio-crop-thresholding}{Python, MATLAB, NumPy, scikit-image}
+  {https://github.com/Anish22-vs/rmce-chio-crop-thresholding}{Python, MATLAB, NumPy, scikit-image}
 Research Intern, SRM University-AP \hfill Summer 2026\par
 Faculty mentor: Dr. Arun Kumar Yadav
 \begin{itemize}
