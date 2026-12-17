@@ -79,6 +79,17 @@
         "NumPy",
         "scikit-image"
       ]
+    },
+    {
+      "title": "AI & machine learning",
+      "tools": [
+        "Agentic AI",
+        "Multi-agent workflows",
+        "LLM integration",
+        "Hindsight agent memory",
+        "Logistic regression",
+        "Model evaluation"
+      ]
     }
   ],
   "projects": [
