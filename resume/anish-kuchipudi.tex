@@ -1,115 +1,156 @@
+% Compile with pdfLaTeX in Overleaf
 \documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.35in,bottom=0.40in,left=0.50in,right=0.50in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[a4paper,left=0.68in,right=0.68in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
+
+\definecolor{linkblue}{HTML}{075AA8}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=linkblue,
+    linkcolor=linkblue
+}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=1pt,parsep=0pt}
-\urlstyle{same}
+\raggedbottom
 
-\newcommand{\resumesection}[1]{%
-  \par\addvspace{6pt}%
-  \textbf{\large #1}\par\nobreak
-  \vspace{1pt}\hrule\vspace{2pt}%
+\titleformat{\section}
+  {\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+\setlist[itemize]{
+    label={\textendash},
+    leftmargin=1.25em,
+    topsep=3pt,
+    itemsep=1pt,
+    parsep=0pt,
+    partopsep=0pt
 }
-\newcommand{\repolink}[1]{%
-  \href{#1}{\underline{GitHub}}%
-}
+
+\newcommand{\sep}{\enspace\textbar\enspace}
 \newcommand{\project}[3]{%
-  \par\addvspace{3pt}%
-  \textbf{#1}\hfill\repolink{#2}\par\nobreak
-  \textit{#3}\par\nobreak
+    \par\addvspace{5pt}
+    \textbf{#1}\hfill #3\par
+    \textit{Tech Stack: #2}\par
 }
 
 \begin{document}
 
-{\centering
-  {\fontsize{22}{26}\selectfont\bfseries KUCHIPUDI ANISH}\\[3pt]
-  Guntur, Andhra Pradesh, India \enspace\textbar\enspace
-  \href{tel:+916303843416}{+91 63038 43416} \enspace\textbar\enspace
-  \href{mailto:anishkuchipudi@gmail.com}{anishkuchipudi@gmail.com}\\[2pt]
-  \href{https://anish-kuchipudi-portfolio.vercel.app}{\underline{Portfolio}}
-  \enspace\textbar\enspace
-  \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{\underline{LinkedIn}}
-  \enspace\textbar\enspace
-  \href{https://github.com/Anish22-vs}{\underline{GitHub}}
-\par}
+% -------------------- HEADER --------------------
 
-\resumesection{Professional Summary}
-VLSI-focused ECE student at SRM University-AP with experience in Verilog RTL, self-checking testbenches and ESP32-based IoT. Familiar with Vivado and Cadence, with an
-interest in Generative AI and its engineering applications. Seeking internships in
-VLSI verification, embedded systems or IoT.
+\begin{center}
+    {\fontsize{25}{29}\selectfont\bfseries Kuchipudi Anish}\\[5pt]
+    {\small
+    \href{mailto:anishkuchipudi@gmail.com}{anishkuchipudi@gmail.com}
+    \sep \href{tel:+916303843416}{+91 63038 43416}
+    \sep \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{LinkedIn}
+    \sep \href{https://github.com/Anish22-vs}{GitHub}
+    \sep \href{https://anish-kuchipudi-portfolio.vercel.app/}{Portfolio}}\\[2pt]
+    {\small Guntur, Andhra Pradesh, India}
+\end{center}
+\vspace{-8pt}
 
-\resumesection{Projects}
+% -------------------- SUMMARY --------------------
 
-\project{ScarTrace -- Semiconductor Supply-Chain Inspection}
-  {https://github.com/Scartrace/scartrace}
-  {Agentic AI, Hindsight, Next.js, FastAPI, SQLite}
+\section*{Summary}
+Third-year ECE undergraduate (\textbf{CGPA 7.6/10}) at SRM University-AP,
+specializing in VLSI Design. Skilled in Verilog RTL design, self-checking
+testbenches, microcontroller programming and embedded IoT. Seeking internships
+in VLSI design, RTL verification and embedded systems.
+
+% -------------------- EDUCATION --------------------
+
+\section*{Education}
+\textbf{B.Tech in Electronics and Communication Engineering}
+\hfill Expected 2028\\
+SRM University-AP, Amaravati \hfill \textbf{CGPA: 7.6/10}\\
+Specialization: VLSI Design
+
+% -------------------- SKILLS --------------------
+
+\section*{Skills}
+\textbf{VLSI:} Verilog HDL, Verilog RTL, Self-checking Testbenches\\[3pt]
+\textbf{Embedded Systems:} Arduino Uno, ESP32, Raspberry Pi, Sensor Interfacing, I2C\\[3pt]
+\textbf{Programming:} C, Embedded C++, Python\\[3pt]
+\textbf{Tools:} Xilinx Vivado, Icarus Verilog, Cadence (Basic), Arduino IDE
+
+% -------------------- PROJECTS --------------------
+
+\section*{Projects}
+
+\project
+{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/hardware-tea.html}{Hardware TEA Encryption Core}}
+{Verilog RTL, Xilinx Vivado, Icarus Verilog}
+{\href{https://github.com/Anish22-vs/verilog-tea-encryption}{GitHub}}
 \begin{itemize}
-  \item Integrated supplier history, SECOM sensor drift and active policy rules
-    into a semiconductor shipment inspection workflow with human sign-off.
-  \item Matched 25/25 expected verdicts on synthetic shipments versus 5/25 with
-    routine checks alone, flagging all 20 risk cases and clearing all 5 clean controls.
+    \item Co-designed a \textbf{64-bit} encryption/decryption core with a
+    \textbf{128-bit} key using a \textbf{three-state FSM} and an
+    iterative datapath across \textbf{32 iterations}.
+    \item Resolved a decryption sum-update mismatch and verified the
+    reference ciphertext and recovered plaintext using a self-checking testbench.
 \end{itemize}
 
-\project{Hardware TEA Encryption Core}
-  {https://github.com/Anish22-vs/hardware-tea-encryption}{Verilog RTL, Xilinx Vivado, Icarus Verilog}
+\project
+{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/bathsafe.html}{BathSafe -- Embedded IoT Safety System}}
+{Arduino Uno, Raspberry Pi, Embedded C++, Python}
+{\href{https://github.com/Anish22-vs/BATHSAFE-}{GitHub}
+\sep \href{https://bathsafe-msdo.vercel.app/}{Live Application}}
 \begin{itemize}
-  \item Co-designed a Tiny Encryption Algorithm (TEA) core that encrypts and decrypts
-    64-bit blocks with a 128-bit key. A three-state FSM reuses one round circuit across
-    32 iterations.
-  \item Fixed a decryption mismatch caused by updating the running sum too early.
-    Verified the reference ciphertext and recovered plaintext with a self-checking testbench.
+    \item Integrated \textbf{four sensors} (PIR, ultrasonic, sound and DHT11)
+    for doorway detection, environmental monitoring and a
+    \textbf{15-minute} safety check-in.
+    \item Implemented a Raspberry Pi Python gateway using USB serial at
+    \textbf{115,200 baud} and validated backend acknowledgements for
+    \textbf{five event types}, including simulated CO alerts.
 \end{itemize}
 
-\project{Smart Motor Monitor -- Remote Monitoring and Control}
-  {https://github.com/Anish22-vs/smart-motor-iot}{ESP32, Arduino C++, Blynk, Firebase, Expo}
+\project
+{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/smart-motor.html}{Smart Motor Monitor -- Fault Detection and Control}}
+{ESP32, Embedded C++, INA219, MPU6050, DHT11}
+{\href{https://github.com/Anish22-vs/Smart-Motor-IoT}{GitHub}}
 \begin{itemize}
-  \item Surveyed local users and built an ESP32 prototype to detect overload, high
-    vibration and overheating using current, acceleration and temperature sensors.
-  \item Demonstrated live readings, fault alerts and remote motor control to a local
-    motor owner. The dashboard flagged a stall at 130\,mA in a recorded test.
+    \item Developed an ESP32-based system to detect \textbf{three fault conditions}
+    (overload, vibration and overheating) using current, acceleration and temperature sensors.
+    \item Demonstrated live telemetry, fault alerts and wireless relay control,
+    detecting motor stall at \textbf{130 mA}.
 \end{itemize}
 
-\resumesection{Research Experience}
+% -------------------- EXPERIENCE --------------------
 
-\project{Multilevel Thresholding of Crop Images with R-MCE and CHIO}
-  {https://github.com/Anish22-vs/rmce-chio-crop-thresholding}{Python, MATLAB, NumPy, scikit-image}
-Research Intern, SRM University-AP \hfill Summer 2026\par
-Faculty mentor: Dr. Arun Kumar Yadav
+\section*{Experience}
+\textbf{Research Intern -- Image Processing} \hfill \textbf{Summer 2026}\\
+\textit{SRM University-AP \sep Faculty Mentor: Dr. Arun Kumar Yadav}\\
+\href{https://anish-kuchipudi-portfolio.vercel.app/projects/crop-thresholding.html}
+{Multilevel Thresholding of Crop Images -- R-MCE and CHIO}
+\hfill \href{https://github.com/Anish22-vs/Multilevel-Thresholding-of-Crop-Images-Using-RMCE-and-CHIO}{GitHub}\\
+\textit{Tech Stack: Python, MATLAB, NumPy, scikit-image}
 \begin{itemize}
-  \item Developed a team pipeline that segments crop and leaf images by using Recursive
-    Minimum Cross Entropy (R-MCE) and the Coronavirus Herd Immunity Optimizer (CHIO).
-  \item Evaluated segmentation using PSNR, SSIM and search runtime, and documented
-    wheat and banana-leaf image results.
+    \item Co-developed a crop image segmentation pipeline using Recursive Minimum
+    Cross Entropy (R-MCE) and Coronavirus Herd Immunity Optimizer (CHIO).
+    \item Evaluated segmentation using \textbf{PSNR, SSIM and computational runtime}
+    on wheat and banana-leaf images.
 \end{itemize}
 
-\resumesection{Education}
-\textbf{SRM University-AP}, Amaravati \hfill 2024--2028\\
-B.Tech in Electronics and Communication Engineering (VLSI)\\
-\textbf{Current CGPA:} 7.6
+% -------------------- CERTIFICATIONS --------------------
 
-\resumesection{Certifications}
-\begin{itemize}
-  \item AI Fluency: Framework and Foundations -- Claude Academy
-  \item Basics of AI and ML Lab -- OMACS Technocraft
-  \item Control Design Onramp with Simulink -- MathWorks
-\end{itemize}
+\section*{Certifications}
+\href{https://sandbox.omacs.in/verify_certificate?cert_id=UZDY9F8UWCDU}{\textbf{Basics of AI and ML Lab}} -- OMACS Technocraft\\[3pt]
+\href{https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5bd9ed91-bb40-4dd5-9214-b4c49333c3f2}{\textbf{Simulink Onramp}}
+\sep \href{https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5670f965-0795-45cd-9fa3-6094665c0b53}{\textbf{Control Design Onramp with Simulink}} -- MathWorks
 
-\resumesection{Technical Skills}
-\textbf{RTL and verification:} Verilog HDL, FSM design, RTL simulation, self-checking testbenches\\
-\textbf{Tools:} Xilinx Vivado, Icarus Verilog, Cadence, MATLAB, Simulink\\
-\textbf{Programming:} C, Python\\
-\textbf{Core concepts:} Digital electronics, CMOS VLSI, signals and systems, IoT
+% -------------------- LANGUAGES --------------------
 
-\resumesection{Languages}
+\section*{Languages}
 Telugu, English, Hindi
 
 \end{document}
