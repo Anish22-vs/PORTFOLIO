@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Anish Kuchipudi’s Arduino Uno and Raspberry Pi prototype for hands-free bathroom check-ins at the AWS Winter Hackathon.">
+  <meta property="og:title" content="BathSafe | Anish Kuchipudi">
+  <meta property="og:description" content="Anish Kuchipudi’s Arduino Uno and Raspberry Pi prototype for hands-free bathroom check-ins at the AWS Winter Hackathon.">
+  <meta property="og:type" content="website">
+  <title>BathSafe | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+
+    <p class="kicker">AWS Winter Hackathon · Embedded systems</p>
+    <h1>BathSafe</h1>
+    <p class="case-lede">A smart IoT bathroom safety system for people who leave their phone outside. I built the sensor assembly and connected the Arduino Uno to the web dashboard through a Raspberry Pi.</p>
+    <div class="actions">
+      <a class="button primary" href="https://bathsafe-msdo.vercel.app/">Open BathSafe</a>
+      <a class="button" href="{{projectGithub}}">View GitHub repository</a>
+      <a class="button" href="{{linkedin}}">LinkedIn</a>
+    </div>
+    <ul class="tags" aria-label="Technologies"><li>Arduino Uno</li><li>Raspberry Pi</li><li>C++</li><li>Python</li><li>USB serial</li><li>HTTPS</li></ul>
+  </header>
+  <div class="case-grid">
+    <div class="case-figures">
+      <figure class="case-media">
+        <a href="../assets/bathsafe-hardware.webp" aria-label="Enlarge the assembled prototype"><img src="../assets/bathsafe-hardware.webp" alt="Arduino Uno, PIR and ultrasonic sensors, microphone, DHT11 and Raspberry Pi mounted on a test board"></a>
+        <figcaption>The assembled prototype. The Uno handles sensing and local feedback. The Pi handles the network connection.</figcaption>
+      </figure>
+      <figure class="case-media">
+        <a href="../assets/bathsafe-events.webp" aria-label="Enlarge the gateway log"><img loading="lazy" src="../assets/bathsafe-events.webp" alt="Terminal log with dashboard acknowledgements for simulated CO, reset, noise, entry and exit"></a>
+        <figcaption>The Pi recorded acknowledgements for five event types during the bench test.</figcaption>
+      </figure>
+    </div>
+    <div class="case-copy">
+      <section class="case-section"><h2>How do you detect a crossing?</h2><p>A motion sensor alone can trigger when someone walks past the door. I paired it with an ultrasonic sensor. The Uno looks for a clear path, a close object and a clear path again, with recent motion from the PIR.</p><p>The prototype alternates between entry and exit. A missed crossing can reverse the estimate.</p></section>
+      <section class="case-section"><h2>From doorway to dashboard</h2><p>The Pi reads events over USB at 115200 baud and sends signed HTTPS requests. In my version, entry starts a 15-minute check-in. A clean exit ends it. After a sound or simulated CO alert, a person must confirm safety manually.</p></section>
+      <figure class="case-media">
+        <a href="../assets/bathsafe-timer.jpg" aria-label="Enlarge the timer screen"><img loading="lazy" src="../assets/bathsafe-timer.jpg" alt="BathSafe guest dashboard with the 15-minute timer selected"></a>
+        <figcaption>Manual check-in on the team’s live dashboard using sample data.</figcaption>
+      </figure>
+      <section class="case-section"><h2>What the test verified</h2><p>The dashboard acknowledged entry, exit, sound, simulated CO and reset events. The log verifies that the server received them. Phone and email delivery require separate tests.</p><p>The microphone flags a sound threshold. The prototype has no CO sensor and cannot verify air safety.</p></section>
+    </div>
+  </div>
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="scartrace.html">ScarTrace</a></nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>

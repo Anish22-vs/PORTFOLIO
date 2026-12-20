@@ -546,3 +546,9 @@ html:has(.media-viewer[open]) { overflow: hidden; }
 @media (min-width: 1100px) {
   .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.result-preview.bathsafe {
+  background: linear-gradient(95deg, #061810fa 0%, #081911da 50%, #07171150 100%), url("bathsafe-hardware.webp") center 62% / cover no-repeat;
+  color: #f2fff1;
+}
+.result-preview.bathsafe .result-label, .result-preview.bathsafe .result-note { color: #e1f6e8; }

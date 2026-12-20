@@ -94,6 +94,23 @@
   ],
   "projects": [
     {
+      "slug": "bathsafe",
+      "live": "https://bathsafe-msdo.vercel.app/",
+      "title": "BathSafe",
+      "github": "https://github.com/Anish22-vs/BATHSAFE-",
+      "accent": "bathsafe",
+      "label": "AWS Winter Hackathon",
+      "result": "15-minute check-in",
+      "note": "Smart IoT bathroom safety system",
+      "description": "I connected an Arduino Uno to a Raspberry Pi so doorway crossings can start a timer and sound events can alert trusted contacts.",
+      "tools": [
+        "Arduino Uno",
+        "Raspberry Pi",
+        "Python",
+        "IoT"
+      ]
+    },
+    {
       "slug": "scartrace",
       "title": "ScarTrace",
       "github": "https://github.com/Scartrace/scartrace",

@@ -61,10 +61,14 @@ function projectCard(project) {
     <ul class="tags" aria-label="Technologies"><!-- content:technologies --></ul>
     <div class="card-actions">
       <a href="{{route}}" aria-label="Read case study for {{title}}">Case study</a>
+      <!-- content:live -->
       <a href="{{github}}" aria-label="GitHub repository for {{title}}">GitHub</a>
     </div>
   </div>
-</article>`.trim(), fields, { technologies: items(project.tools) });
+</article>`.trim(), fields, {
+  technologies: items(project.tools),
+  live: project.live ? `<a href="${escape(https(project.live))}" aria-label="Open {{title}} live app">Live app</a>` : ''
+});
 }
 
 const { profile, education, research, internships, achievements, projects, toolStrip, skills } = data;
