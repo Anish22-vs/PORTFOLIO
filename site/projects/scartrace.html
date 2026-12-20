@@ -51,18 +51,46 @@
       <li>FastAPI</li>
       <li>SQLite</li>
       <li>Hindsight</li>
-      <li>UCI SECOM</li>
+      <li>UCI SECOM</li><li>Temporal policy rules</li><li>Q-learning</li><li>Band AI</li>
     </ul>
   </header>
 
+  <section class="case-section" aria-labelledby="scartrace-intro">
+    <h2 id="scartrace-intro">What ScarTrace does</h2>
+    <p>ScarTrace helps quality engineers decide whether a semiconductor shipment should be <strong>RELEASED, HELD, or sent for REVIEW</strong>. It links certificate-of-conformance inputs with wafer-sensor drift, previous supplier incidents, and the quality policy active at inspection time. A human reviewer retains the final sign-off.</p>
+    <p><strong>My technical focus:</strong> integrating supplier-memory context with deterministic policy enforcement and UCI SECOM sensor drift signals, so active quality rules—not an LLM guess—govern compliance decisions.</p>
+  </section>
+
   <section class="signal-flow" aria-labelledby="signal-title">
-    <h2 id="signal-title">Shipment inspection workflow</h2>
+    <h2 id="signal-title">Four-step inspection workflow</h2>
     <ol class="signal-steps">
-      <li><strong>Intake</strong><span>Select a shipment or upload a certificate</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>Gather evidence</strong><span>Check supplier history and sensor drift</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>Apply active policy</strong><span>Enforce the required inspection tests</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>Review verdict</strong><span>Record the engineer’s final decision</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>1 · Intake</strong><span>Upload CoC or choose a synthetic shipment</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>2 · Investigate</strong><span>Retrieve 3-hop supplier history, score wafer drift and apply current policy</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>3 · Human sign-off</strong><span>Engineer confirms HOLD, REVIEW or RELEASE</span><i class="signal-link" aria-hidden="true"></i></li>
+      <li><strong>4 · Specialist review</strong><span>Five agents document the evidence and final quality verdict</span><i class="signal-link" aria-hidden="true"></i></li>
     </ol>
+  </section>
+
+  <section class="case-section" aria-labelledby="scartrace-architecture">
+    <h2 id="scartrace-architecture">Architecture and engineering decisions</h2>
+    <div class="case-grid">
+      <div>
+        <h3>Memory + data</h3>
+        <p>Hindsight Cloud supports persistent supplier context with retain, recall, reflect and Knowledge Pages. ScarTrace traces synthetic vendor relationships up to three hops and checks UCI SECOM wafer sensor signals using statistical drift scores. Synthetic supplier, policy, shipment and SCAR records are clearly separated from public telemetry.</p>
+      </div>
+      <div>
+        <h3>Policy + learning</h3>
+        <p>A deterministic SQLite policy registry resolves effective dates and superseded rules. Feedback updates contextual strategy scores via Q-learning, rejecting duplicate event IDs. If memory or the agent mesh is unavailable, the workflow exposes degraded status and escalates rather than silently approving risk.</p>
+      </div>
+    </div>
+    <p>Five Band AI specialist roles are <strong>IntakeAnalyst, TelemetryAuditor, MemoryInvestigator, PolicyGatekeeper</strong> and <strong>QualityReviewer</strong>. The repo includes FastAPI services, Next.js 14 frontend, Groq model integration and separate validation tests.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="scartrace-evidence">
+    <h2 id="scartrace-evidence">Validation and data boundaries</h2>
+    <p>In the repository's deterministic 25-case counterfactual calibration, ScarTrace matched <strong>25/25 expected memory-on verdicts</strong>, including <strong>5/5 clean negative controls</strong>; memory-on and routine-only verdicts differed in <strong>20/25 cases</strong>. This measures agreement with the synthetic fixture labels, <em>not</em> real-world production quality or independently validated factory accuracy.</p>
+    <p>The public UCI SECOM source covers <strong>1,567 manufacturing records and 590 sensor features</strong>; the repository also references NASA IGBT aging data. Supplier identities, shipment examples, certificates and policy scenarios used for the demonstration are synthetic.</p>
+    <div class="actions"><a class="button primary" href="https://scartrace.vercel.app/">Launch live web app</a><a class="button secondary" href="https://github.com/Scartrace/scartrace/blob/main/backend/flip_check.py">Inspect calibration code</a><a class="button secondary" href="https://github.com/Scartrace/scartrace/blob/main/backend/policy.py">Inspect policy engine</a></div>
   </section>
 
   <div class="case-grid case-section">
@@ -94,7 +122,7 @@
 
   <section class="case-section" aria-labelledby="shipment-walkthrough">
     <h2 id="shipment-walkthrough">Shipment inspection walkthrough</h2>
-    <p>Follow one synthetic shipment through the live ScarTrace demo. The web demo generates its specialist trace in the cloud engine.</p>
+    <p>Follow one synthetic shipment through the live ScarTrace demo. The demo illustrates the specialist workflow; the full Band Desktop agent mesh requires its separate service to be available.</p>
     <ol class="case-walkthrough" role="list">
       <li>
         <figure class="case-media">
