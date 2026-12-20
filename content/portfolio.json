@@ -96,16 +96,17 @@
     {
       "slug": "bathsafe",
       "live": "https://bathsafe-msdo.vercel.app/",
-      "title": "BathSafe",
+      "title": "BathSafe — Embedded IoT Safety System",
       "github": "https://github.com/Anish22-vs/BATHSAFE-",
       "accent": "bathsafe",
-      "label": "AWS Winter Hackathon",
-      "result": "BathSafe using Raspberry Pi",
-      "note": "4 sensors · 15-minute check-in · 5 event types",
-      "description": "I used motion and distance to count entries and exits, tracked temperature and humidity, and added loud sound alerts. The Arduino Uno sent events to the Raspberry Pi over USB at 115,200 baud. The dashboard acknowledged all 5 event types, including a simulated CO test and reset.",
+      "label": "AWS Winter Hackathon · Hardware integration",
+      "result": "Arduino → Raspberry Pi → Dashboard",
+      "note": "4 sensor modules · 15-minute check-in · 5 acknowledged event types",
+      "description": "Built and tested a 4-sensor Arduino safety prototype, using PIR and ultrasonic readings to infer doorway crossings. Integrated a Raspberry Pi Python gateway to send signed sensor events to a caregiver check-in dashboard; CO alerts are simulated.",
       "tools": [
         "Arduino Uno",
         "Raspberry Pi",
+        "Embedded C++",
         "Python",
         "IoT"
       ]
