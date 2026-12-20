@@ -100,9 +100,9 @@
       "github": "https://github.com/Anish22-vs/BATHSAFE-",
       "accent": "bathsafe",
       "label": "AWS Winter Hackathon",
-      "result": "15-minute check-in",
-      "note": "Smart IoT bathroom safety system",
-      "description": "I connected an Arduino Uno to a Raspberry Pi so doorway crossings can start a timer and sound events can alert trusted contacts.",
+      "result": "BathSafe using Raspberry Pi",
+      "note": "4 sensors · 15-minute check-in · 5 event types",
+      "description": "I used motion and distance to count entries and exits, tracked temperature and humidity, and added loud sound alerts. The Arduino Uno sent events to the Raspberry Pi over USB at 115,200 baud. The dashboard acknowledged all 5 event types, including a simulated CO test and reset.",
       "tools": [
         "Arduino Uno",
         "Raspberry Pi",

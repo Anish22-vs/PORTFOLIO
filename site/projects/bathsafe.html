@@ -8,7 +8,7 @@
   <meta property="og:title" content="BathSafe | Anish Kuchipudi">
   <meta property="og:description" content="Anish Kuchipudi’s Arduino Uno and Raspberry Pi prototype for hands-free bathroom check-ins at the AWS Winter Hackathon.">
   <meta property="og:type" content="website">
-  <title>BathSafe | Anish Kuchipudi</title>
+  <title>BathSafe using Raspberry Pi | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/project-transitions.js" blocking="render"></script>
@@ -37,8 +37,8 @@
   <header class="case-heading">
 
     <p class="kicker">AWS Winter Hackathon · Embedded systems</p>
-    <h1>BathSafe</h1>
-    <p class="case-lede">A smart IoT bathroom safety system for people who leave their phone outside. I built the sensor assembly and connected the Arduino Uno to the web dashboard through a Raspberry Pi.</p>
+    <h1>BathSafe using Raspberry Pi</h1>
+    <p class="case-lede">I built a bathroom safety prototype with 4 sensors. Motion and distance readings help detect entry and exit for a 15-minute check-in. The other sensors monitor loud sounds, temperature and humidity.</p>
     <div class="actions">
       <a class="button primary" href="https://bathsafe-msdo.vercel.app/">Open BathSafe</a>
       <a class="button" href="{{projectGithub}}">View GitHub repository</a>
@@ -58,8 +58,9 @@
       </figure>
     </div>
     <div class="case-copy">
+      <section class="case-section"><h2>What the sensors measured</h2><p>At 138 seconds into one bench test, the Uno had counted 3 entries and 2 exits. It inferred that someone was inside even though the doorway was clear. The ultrasonic sensor read 281.1 cm, the PIR reported no motion, and the DHT11 measured 29.3 °C and 59.6% relative humidity. The sound sensor had triggered 0 alerts at that point.</p></section>
       <section class="case-section"><h2>How do you detect a crossing?</h2><p>A motion sensor alone can trigger when someone walks past the door. I paired it with an ultrasonic sensor. The Uno looks for a clear path, a close object and a clear path again, with recent motion from the PIR.</p><p>The prototype alternates between entry and exit. A missed crossing can reverse the estimate.</p></section>
-      <section class="case-section"><h2>From doorway to dashboard</h2><p>The Pi reads events over USB at 115200 baud and sends signed HTTPS requests. In my version, entry starts a 15-minute check-in. A clean exit ends it. After a sound or simulated CO alert, a person must confirm safety manually.</p></section>
+      <section class="case-section"><h2>From doorway to dashboard</h2><p>The Pi reads events over USB at 115,200 baud and sends signed HTTPS requests. In my version, entry starts a 15-minute check-in. A clean exit ends it. After a sound or simulated CO alert, a person must confirm safety manually.</p></section>
       <figure class="case-media">
         <a href="../assets/bathsafe-timer.jpg" aria-label="Enlarge the timer screen"><img loading="lazy" src="../assets/bathsafe-timer.jpg" alt="BathSafe guest dashboard with the 15-minute timer selected"></a>
         <figcaption>Manual check-in on the team’s live dashboard using sample data.</figcaption>
