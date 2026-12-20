@@ -116,16 +116,18 @@
       "title": "ScarTrace",
       "github": "https://github.com/Scartrace/scartrace",
       "accent": "learnwise",
-      "label": "HackWithHyderabad 4.0 · Supply-chain quality",
-      "result": "25 of 25 matched",
-      "note": "Synthetic shipment calibration",
-      "description": "An inspection console that flags risky semiconductor shipments using supplier history, sensor drift, and active quality policies.",
+      "label": "HackWithHyderabad 4.0 · Semiconductor quality",
+      "result": "25/25 expected verdicts matched",
+      "note": "Synthetic calibration · 5 specialist agents",
+      "description": "Multi-agent semiconductor inspection console combining UCI SECOM wafer sensor drift, 3-hop supplier memory and time-aware quality policies. Compared routine checks with memory-assisted decisions across 25 synthetic shipment scenarios.",
       "tools": [
         "Agentic AI",
-        "Next.js",
+        "Hindsight",
+        "UCI SECOM",
         "FastAPI",
-        "Hindsight"
-      ]
+        "Next.js"
+      ],
+      "live": "https://scartrace.vercel.app/"
     },
     {
       "slug": "hardware-tea",
