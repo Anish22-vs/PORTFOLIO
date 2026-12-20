@@ -100,7 +100,7 @@
       "github": "https://github.com/Anish22-vs/BATHSAFE-",
       "accent": "bathsafe",
       "label": "AWS Winter Hackathon · Hardware integration",
-      "result": "Arduino → Raspberry Pi → Dashboard",
+      "result": "Arduino → Raspberry Pi → Web Application",
       "note": "4 sensor modules · 15-minute check-in · 5 acknowledged event types",
       "description": "Built and tested a 4-sensor Arduino safety prototype, using PIR and ultrasonic readings to infer doorway crossings. Integrated a Raspberry Pi Python gateway to send signed sensor events to a caregiver check-in dashboard; CO alerts are simulated.",
       "tools": [
