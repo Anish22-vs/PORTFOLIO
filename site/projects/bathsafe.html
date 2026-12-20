@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Anish Kuchipudi’s Arduino Uno and Raspberry Pi prototype for hands-free bathroom check-ins at the AWS Winter Hackathon.">
+  <meta name="description" content="BathSafe embedded IoT case study: Arduino sensor integration, Raspberry Pi serial bridge, verified event logs and a safety check-in dashboard.">
   <meta property="og:title" content="BathSafe | Anish Kuchipudi">
   <meta property="og:description" content="Anish Kuchipudi’s Arduino Uno and Raspberry Pi prototype for hands-free bathroom check-ins at the AWS Winter Hackathon.">
   <meta property="og:type" content="website">
-  <title>BathSafe using Raspberry Pi | Anish Kuchipudi</title>
+  <title>BathSafe | Embedded IoT Safety System | Anish Kuchipudi</title>
   <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/project-transitions.js" blocking="render"></script>
@@ -33,42 +33,150 @@
 </header>
 
 <main id="main" class="wrap case">
-  <a class="back" href="../#projects">All projects</a>
+  <a class="back" href="../#projects">← All projects</a>
   <header class="case-heading">
-
-    <p class="kicker">AWS Winter Hackathon · Embedded systems</p>
-    <h1>BathSafe using Raspberry Pi</h1>
-    <p class="case-lede">I built a bathroom safety prototype with 4 sensors. Motion and distance readings help detect entry and exit for a 15-minute check-in. The other sensors monitor loud sounds, temperature and humidity.</p>
+    <p class="kicker">AWS Winter Hackathon · Embedded Systems / IoT · Hardware integration</p>
+    <h1>BathSafe</h1>
+    <p class="case-lede">A hands-free bathroom safety check-in prototype connecting Arduino sensor measurements to a Raspberry Pi gateway and a web dashboard. Built to make a potential unattended emergency visible to trusted contacts.</p>
     <div class="actions">
-      <a class="button primary" href="https://bathsafe-msdo.vercel.app/">Open BathSafe</a>
-      <a class="button" href="{{projectGithub}}">View GitHub repository</a>
-      <a class="button" href="{{linkedin}}">LinkedIn</a>
+      <a class="button primary" href="https://bathsafe-msdo.vercel.app/">Explore live dashboard</a>
+      <a class="button secondary" href="{{projectGithub}}">GitHub &amp; source code</a>
+      <a class="button secondary" href="https://github.com/Anish22-vs/BATHSAFE-/blob/main/BathSafe_Complete_Project_Report.pdf">Project report</a>
     </div>
-    <ul class="tags" aria-label="Technologies"><li>Arduino Uno</li><li>Raspberry Pi</li><li>C++</li><li>Python</li><li>USB serial</li><li>HTTPS</li></ul>
+    <ul class="tags" aria-label="Core technologies"><li>Arduino Uno</li><li>Raspberry Pi</li><li>Embedded C++</li><li>Python</li><li>USB serial</li><li>HTTPS</li><li>IoT</li></ul>
   </header>
-  <div class="case-grid">
-    <div class="case-figures">
-      <figure class="case-media">
-        <a href="../assets/bathsafe-hardware.webp" aria-label="Enlarge the assembled prototype"><img src="../assets/bathsafe-hardware.webp" alt="Arduino Uno, PIR and ultrasonic sensors, microphone, DHT11 and Raspberry Pi mounted on a test board"></a>
-        <figcaption>The assembled prototype. The Uno handles sensing and local feedback. The Pi handles the network connection.</figcaption>
-      </figure>
-      <figure class="case-media">
-        <a href="../assets/bathsafe-events.webp" aria-label="Enlarge the gateway log"><img loading="lazy" src="../assets/bathsafe-events.webp" alt="Terminal log with dashboard acknowledgements for simulated CO, reset, noise, entry and exit"></a>
-        <figcaption>The Pi recorded acknowledgements for five event types during the bench test.</figcaption>
-      </figure>
-    </div>
-    <div class="case-copy">
-      <section class="case-section"><h2>What the sensors measured</h2><p>At 138 seconds into one bench test, the Uno had counted 3 entries and 2 exits. It inferred that someone was inside even though the doorway was clear. The ultrasonic sensor read 281.1 cm, the PIR reported no motion, and the DHT11 measured 29.3 °C and 59.6% relative humidity. The sound sensor had triggered 0 alerts at that point.</p></section>
-      <section class="case-section"><h2>How do you detect a crossing?</h2><p>A motion sensor alone can trigger when someone walks past the door. I paired it with an ultrasonic sensor. The Uno looks for a clear path, a close object and a clear path again, with recent motion from the PIR.</p><p>The prototype alternates between entry and exit. A missed crossing can reverse the estimate.</p></section>
-      <section class="case-section"><h2>From doorway to dashboard</h2><p>The Pi reads events over USB at 115,200 baud and sends signed HTTPS requests. In my version, entry starts a 15-minute check-in. A clean exit ends it. After a sound or simulated CO alert, a person must confirm safety manually.</p></section>
-      <figure class="case-media">
-        <a href="../assets/bathsafe-timer.jpg" aria-label="Enlarge the timer screen"><img loading="lazy" src="../assets/bathsafe-timer.jpg" alt="BathSafe guest dashboard with the 15-minute timer selected"></a>
-        <figcaption>Manual check-in on the team’s live dashboard using sample data.</figcaption>
-      </figure>
-      <section class="case-section"><h2>What the test verified</h2><p>The dashboard acknowledged entry, exit, sound, simulated CO and reset events. The log verifies that the server received them. Phone and email delivery require separate tests.</p><p>The microphone flags a sound threshold. The prototype has no CO sensor and cannot verify air safety.</p></section>
-    </div>
+
+  <style>
+    .bs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:0 0 2.3rem}
+    .bs-stat,.bs-panel{border:1px solid var(--line);border-radius:.9rem;background:var(--surface);padding:1.15rem}
+    .bs-stat strong{display:block;color:var(--accent);font-size:clamp(1.35rem,3vw,2rem);line-height:1.1;letter-spacing:-.05em}
+    .bs-stat span{display:block;margin-top:.5rem;color:var(--muted);font-size:.87rem;line-height:1.4}
+    .bs-section{margin:2.8rem 0}.bs-section h2{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.045em;line-height:1.15;margin-bottom:.7rem}
+    .bs-section>p,.bs-panel p,.bs-panel li,.bs-section li{color:var(--muted)}
+    .bs-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.1rem}
+    .bs-panel h3{font-size:1.12rem;margin:0 0 .45rem}
+    .bs-panel ul{margin:.5rem 0 0;padding-left:1.15rem}
+    .bs-panel li+li{margin-top:.35rem}
+    .bs-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-top:1.2rem}
+    .bs-chain div{padding:1rem;border:1px solid #42503a;border-radius:.8rem;background:#182019}
+    .bs-chain strong{display:block;color:var(--text);font-size:.95rem}
+    .bs-chain span{display:block;color:var(--muted);font-size:.83rem;margin-top:.32rem}
+    .bs-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.15rem}
+    .bs-gallery figure{margin:0}.bs-gallery .case-media+.case-media{margin-top:0}
+    .bs-gallery img{width:100%;height:clamp(12rem,24vw,20rem);object-fit:contain}
+    .bs-gallery .bs-wide{grid-column:1/-1}.bs-wide img{height:auto;max-height:34rem}
+    .bs-table{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.93rem}
+    .bs-table th{text-align:left;color:var(--text);background:#1b1f22}
+    .bs-table th,.bs-table td{border:1px solid var(--line);padding:.65rem .75rem;vertical-align:top}
+    .bs-table td{color:var(--muted)}.bs-note{padding:1rem 1.2rem;border-left:3px solid var(--accent);background:#181e19;border-radius:0 .55rem .55rem 0;color:var(--muted);margin-top:1.25rem}
+    .bs-small{font-size:.87rem;color:var(--muted);margin-top:.6rem}
+    .bs-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+    .bs-links a{color:var(--accent);text-underline-offset:.2em}
+    @media(max-width:700px){.bs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-chain{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-columns,.bs-gallery{grid-template-columns:1fr}.bs-gallery .bs-wide{grid-column:auto}.bs-gallery img{height:auto;max-height:23rem}.bs-table{font-size:.82rem}.bs-table th,.bs-table td{padding:.52rem}}
+  </style>
+
+  <div class="bs-stats" aria-label="Prototype at a glance">
+    <div class="bs-stat"><strong>4</strong><span>Sensor modules in the bench prototype</span></div>
+    <div class="bs-stat"><strong>15 min</strong><span>Configurable check-in demo window</span></div>
+    <div class="bs-stat"><strong>115,200</strong><span>Arduino-to-Pi serial baud rate</span></div>
+    <div class="bs-stat"><strong>5</strong><span>Event types acknowledged by the dashboard</span></div>
   </div>
-  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="scartrace.html">ScarTrace</a></nav>
+
+  <section class="bs-section" aria-labelledby="bs-problem">
+    <h2 id="bs-problem">The problem</h2>
+    <p>People in bathrooms may not have a phone within reach. BathSafe explores a low-cost way to infer entry, start a timed safety check-in, recognize potential distress events and surface activity to a caregiver-facing dashboard. It is a <strong>prototype and check-in aid</strong>, not a certified emergency detector.</p>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-architecture">
+    <h2 id="bs-architecture">System architecture</h2>
+    <p>I focused on connecting the physical sensing layer to the networked application. Sensor events are processed by the Arduino, transported over USB to a Raspberry Pi, then forwarded as signed HTTPS requests to the backend.</p>
+    <div class="bs-chain" aria-label="Hardware-to-dashboard data path">
+      <div><strong>01 · Sensors</strong><span>PIR, ultrasonic, sound and DHT11</span></div>
+      <div><strong>02 · Arduino Uno</strong><span>Crossing logic, serial events, LED/buzzer</span></div>
+      <div><strong>03 · Raspberry Pi</strong><span>Python serial bridge and authenticated HTTPS</span></div>
+      <div><strong>04 · Web application</strong><span>Check-in, event history and escalation workflow</span></div>
+    </div>
+    <div class="bs-gallery">
+      <figure class="case-media bs-wide">
+        <a href="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-prototype-flow.svg" aria-label="Open full prototype flow diagram"><img loading="lazy" src="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-prototype-flow.svg" alt="BathSafe architecture flowchart from sensing through Arduino and Raspberry Pi to dashboard and contacts"></a>
+        <figcaption>End-to-end prototype workflow documented in the project repository.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-contribution">
+    <h2 id="bs-contribution">My engineering contribution</h2>
+    <div class="bs-columns">
+      <article class="bs-panel"><h3>Hardware and sensor bring-up</h3><p>Connected and bench-tested PIR motion, HC-SR04 ultrasonic, digital sound and DHT11 modules with Arduino Uno. Implemented local serial readings, status indicators and buzzer feedback.</p></article>
+      <article class="bs-panel"><h3>Doorway crossing inference</h3><p>Combined recent PIR motion with near/clear ultrasonic transitions to estimate entry and exit. This goes beyond simply triggering on every motion event, but a missed crossing can still affect occupancy count.</p></article>
+      <article class="bs-panel"><h3>Raspberry Pi integration</h3><p>Used USB serial at 115,200 baud and a Python bridge to relay events to a backend. The bridge supports heartbeat acknowledgements, configuration, reconnection and command forwarding.</p></article>
+      <article class="bs-panel"><h3>Integration testing and documentation</h3><p>Organized standalone sensor sketches, the integrated Arduino sketch, Pi setup and bridge tests. Captured hardware photographs and event receipts to document what was actually observed.</p></article>
+    </div>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-hardware">
+    <h2 id="bs-hardware">Hardware prototype</h2>
+    <p>The Arduino is responsible for immediate sensing and local response; the Raspberry Pi provides the network gateway. The implementation can therefore be inspected independently of the hosted app.</p>
+    <div class="bs-gallery">
+      <figure class="case-media"><a href="../assets/bathsafe-hardware.webp" aria-label="Enlarge hardware prototype"><img loading="lazy" src="../assets/bathsafe-hardware.webp" alt="Mounted Arduino Uno and Raspberry Pi with PIR, ultrasonic, microphone and climate sensors"></a><figcaption>Physical Arduino and Raspberry Pi integration.</figcaption></figure>
+      <figure class="case-media"><a href="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/hardware-prototype.webp" aria-label="Enlarge initial bench prototype"><img loading="lazy" src="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/hardware-prototype.webp" alt="Early breadboard sensor testing before final gateway integration"></a><figcaption>Earlier sensor bring-up and bench wiring.</figcaption></figure>
+    </div>
+    <table class="bs-table">
+      <thead><tr><th>Module</th><th>Prototype role</th><th>What the signal means</th></tr></thead>
+      <tbody>
+        <tr><td>PIR motion</td><td>Crossing confirmation</td><td>Recent movement near doorway, not continuous person tracking.</td></tr>
+        <tr><td>HC-SR04 ultrasonic</td><td>Doorway proximity</td><td>Near/clear distance sequence for inferred entry or exit.</td></tr>
+        <tr><td>Sound module</td><td>Acoustic alert</td><td>Digital loudness threshold event, not classified speech or scream recognition.</td></tr>
+        <tr><td>DHT11</td><td>Environmental readings</td><td>Temperature and relative humidity on the bench.</td></tr>
+        <tr><td>CO alert</td><td>Simulation only</td><td>No physical carbon monoxide sensing hardware was installed.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-validation">
+    <h2 id="bs-validation">Results and validation</h2>
+    <p>The integrated gateway log showed acknowledgements for <strong>entry, exit, sound, simulated CO and reset</strong> events. These receipts establish that the server accepted the events; they do not establish that every email, push notification or phone call reached a recipient.</p>
+    <div class="bs-gallery">
+      <figure class="case-media"><a href="../assets/bathsafe-events.webp" aria-label="Enlarge Pi integration log"><img loading="lazy" src="../assets/bathsafe-events.webp" alt="Raspberry Pi terminal with heartbeat and acknowledged sensor event messages"></a><figcaption>Pi gateway log: backend event acknowledgements.</figcaption></figure>
+      <figure class="case-media"><a href="../assets/bathsafe-timer.jpg" aria-label="Enlarge dashboard timer screenshot"><img loading="lazy" src="../assets/bathsafe-timer.jpg" alt="BathSafe web dashboard displaying 15-minute check-in timer"></a><figcaption>Team dashboard check-in screen using sample data.</figcaption></figure>
+      <figure class="case-media"><a href="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-sensors.jpg" aria-label="Enlarge sensors dashboard screenshot"><img loading="lazy" src="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-sensors.jpg" alt="Dashboard room sensor cards with example readings and simulated CO"></a><figcaption>Dashboard sensor cards show sample telemetry, not proof of live physical gas monitoring.</figcaption></figure>
+      <figure class="case-media"><a href="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/pi-events.webp" aria-label="Enlarge detailed Pi events log"><img loading="lazy" src="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/pi-events.webp" alt="Detailed recorded Raspberry Pi bridge events and acknowledgements"></a><figcaption>Recorded Pi event receipts and test commands.</figcaption></figure>
+    </div>
+    <p class="bs-note"><strong>What is verified:</strong> physical sensor bench tests, USB serial integration and server acknowledgements shown in logs. <strong>What remains to be validated:</strong> end-to-end caregiver delivery, long-duration reliability and real-world occupancy accuracy.</p>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-cloud">
+    <h2 id="bs-cloud">Web application and AWS architecture</h2>
+    <p>The team repository also contains a React dashboard, backend APIs and an AWS-oriented serverless architecture with Terraform, Lambda, API Gateway, DynamoDB, Cognito and notification integrations. Those application and infrastructure components are distinct from the verified Arduino/Pi bench tests; the deployed demo may not expose every documented cloud capability.</p>
+    <figure class="case-media" style="margin-top:1.15rem">
+      <a href="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-aws-architecture.png" aria-label="Open AWS architecture diagram"><img loading="lazy" src="https://raw.githubusercontent.com/Anish22-vs/BATHSAFE-/main/docs/images/bathsafe-aws-architecture.png" alt="Documented planned or implemented AWS services and connections for BathSafe"></a>
+      <figcaption>Repository's AWS system design. Architectural documentation is not itself evidence of deployment.</figcaption>
+    </figure>
+    <p class="bs-small">The repository also documents backend unit tests and a synthetic load benchmark; these are not presented here as production uptime or safety-certification results.</p>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-takeaways">
+    <h2 id="bs-takeaways">Engineering lessons and limitations</h2>
+    <div class="bs-columns">
+      <article class="bs-panel"><h3>Lessons learned</h3><ul><li>Sensor fusion reduces simple motion-trigger false positives.</li><li>Serial logs and explicit event states make integration faults observable.</li><li>Server acknowledgement must be distinguished from final notification delivery.</li></ul></article>
+      <article class="bs-panel"><h3>Next validation steps</h3><ul><li>Test crossing accuracy over many entry/exit trials.</li><li>Verify delivery to consenting test contacts.</li><li>Improve offline buffering and reconnect behavior; evaluate certified sensing hardware.</li></ul></article>
+    </div>
+    <p class="bs-note"><strong>Safety boundary:</strong> BathSafe is not a CO alarm, fall detector, medical monitor or automatic emergency dispatcher. Keep exposed electronics away from water and use certified safety equipment for real hazards.</p>
+  </section>
+
+  <section class="bs-section" aria-labelledby="bs-explore">
+    <h2 id="bs-explore">Explore the implementation</h2>
+    <p>Recruiters and engineers can inspect the exact parts of the project relevant to embedded systems and cloud integration.</p>
+    <div class="bs-links">
+      <a href="https://github.com/Anish22-vs/BATHSAFE-/tree/main/arduino/tests">Standalone sensor tests ↗</a>
+      <a href="https://github.com/Anish22-vs/BATHSAFE-/tree/main/arduino/bathsafe_prototype">Integrated Arduino sketch ↗</a>
+      <a href="https://github.com/Anish22-vs/BATHSAFE-/blob/main/raspberry-pi/bridge.py">Python Pi gateway ↗</a>
+      <a href="https://github.com/Anish22-vs/BATHSAFE-/tree/main/raspberry-pi">Bridge tests and setup ↗</a>
+      <a href="https://github.com/Anish22-vs/BATHSAFE-/tree/main/infra/terraform">Infrastructure source ↗</a>
+    </div>
+    <div class="actions"><a class="button primary" href="https://bathsafe-msdo.vercel.app/">Open live web app</a><a class="button secondary" href="{{projectGithub}}">Browse full GitHub repository</a></div>
+  </section>
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="scartrace.html">Next: ScarTrace</a></nav>
 </main>
 
 <footer class="footer">
