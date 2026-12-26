@@ -165,3 +165,8 @@ function route(){
 $('guide').onclick=()=>{pause();document.querySelector('dialog').showModal()};
 $('close').onclick=()=>document.querySelector('dialog').close();
 window.onhashchange=route;window.onresize=draw;picks();route();
+
+// Direct links from the project case study.
+const requestedScenario = new URLSearchParams(location.search).get('scenario');
+const scenarioIndex = presets.findIndex(([name]) => name.toLowerCase() === requestedScenario);
+if (scenarioIndex > 0 && !$('lab').hidden) choose(scenarioIndex);

@@ -13,16 +13,8 @@
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/project-transitions.js" blocking="render"></script>
   <script src="../assets/portfolio-details.js" defer></script>
-  <style>
-    .cardio-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin:1.6rem 0 2.1rem; }
-    .cardio-stat { padding:1rem; border:1px solid var(--line); background:var(--surface); border-radius:.8rem; min-width:0; }
-    .cardio-stat strong { display:block; color:var(--accent); font-size:clamp(1.4rem,2.5vw,2rem); letter-spacing:-.055em; line-height:1.1; }
-    .cardio-stat span { display:block; margin-top:.4rem; font-size:.8rem; line-height:1.45; color:var(--muted); }
-    .cardio-note { border:1px solid #45533b; border-radius:.75rem; padding:.85rem 1rem; background:#172019; color:#d2ddce; margin:1.2rem 0 2rem; font-size:.92rem; }
-    .cardio-evidence-links {display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0 2rem;}
-    .cardio-evidence-links a { color:var(--accent); text-underline-offset:.2em; }
-    @media(max-width:740px){.cardio-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  </style>
+  <link rel="stylesheet" href="../assets/cardio/case.css">
+  <script defer src="../assets/cardio/case.js"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,117 +35,100 @@
 
 <main id="main" class="wrap case">
   <a class="back" href="../#projects">All projects</a>
-  <header class="case-heading">
-    <p class="kicker">VLSI · FPGA-targeted RTL · Embedded DSP</p>
-    <h1>CardioEdge</h1>
-    <p class="case-lede">An adaptive ECG heartbeat detector built as synthesizable Verilog RTL, verified against MIT-BIH ECG annotations, implemented in Vivado for an Artix-7 target, and evaluated with a Python reference on Raspberry Pi — no physical FPGA required.</p>
-    <div class="actions">
-      <a class="button primary" href="cardioedge-demo.html">Launch interactive demo →</a>
-      <a class="button secondary" href="{{projectGithub}}">Explore Verilog &amp; testbenches</a>
-      <a class="button secondary" href="https://github.com/Anish22-vs/CARDIOEDGE/tree/main/vivado_reports">Vivado evidence</a>
+  <div class="ce-intro">
+    <header class="case-heading">
+      <p class="kicker">Verilog RTL / Biomedical signal processing</p>
+      <h1>CardioEdge</h1>
+      <p class="case-lede">I built an ECG processor that detects heartbeats, calculates the time between them and flags low or high rates.</p>
+      <p class="muted">I tested the algorithm in Python on a Raspberry Pi, simulated the Verilog design and routed it for an Artix-7 FPGA in Vivado.</p>
+      <div class="actions">
+        <a class="button primary" id="launch" href="cardioedge-demo.html?scenario=normal">Launch demo →</a>
+        <a class="button secondary" href="{{projectGithub}}">GitHub</a>
+      </div>
+    </header>
+    <div class="lab-preview">
+      <div class="choices" role="group" aria-label="Preview a simulated ECG scenario">
+        <button aria-pressed="true" data-id="normal" data-desc="75 BPM · 800 ms between beats · No alert">Normal</button>
+        <button aria-pressed="false" data-id="bradycardia" data-desc="48 BPM · 1,250 ms between beats · Low rate alert">Bradycardia</button>
+        <button aria-pressed="false" data-id="tachycardia" data-desc="120 BPM · 500 ms between beats · High rate alert">Tachycardia</button>
+      </div>
+      <a id="preview" href="cardioedge-demo.html?scenario=normal"><img width="1360" height="1000" src="../assets/cardio/normal.png" alt="Open the normal synthetic ECG demo at 75 BPM"></a>
+      <p id="reading" aria-live="polite">75 BPM · 800 ms between beats · No alert</p>
     </div>
-    <ul class="tags" aria-label="Technologies"><li>Verilog</li><li>Vivado 2026.2</li><li>Icarus Verilog</li><li>Python</li><li>Raspberry Pi</li><li>ECG DSP</li></ul>
-  </header>
+  </div>
+  <p class="context">The three previews use synthetic signals. Choose <a href="cardioedge-demo.html">RTL replay</a> to inspect 13 recorded beat events from MIT-BIH record 100.</p>
+  <div class="metrics">
+    <div><strong>98.68%</strong>Python F1 · 5 records</div>
+    <div><strong>13 / 13</strong>RTL matches · 10 seconds</div>
+    <div><strong>+1.618 ns</strong>Setup slack · 20 MHz</div>
+    <div><strong>75 mW</strong>Estimated on-chip power</div>
+  </div>
 
-  <section class="cardio-stats" aria-label="Measured project results">
-    <div class="cardio-stat"><strong>98.68%</strong><span>Python F1 · 5 records / 3.25M samples</span></div>
-    <div class="cardio-stat"><strong>13 / 13</strong><span>Integrated RTL matched beats · 10-second segment</span></div>
-    <div class="cardio-stat"><strong>807 LUTs</strong><span>247 registers · Artix-7 implementation</span></div>
-    <div class="cardio-stat"><strong>+1.618 ns</strong><span>Post-route setup slack · 20 MHz target</span></div>
-  </section>
-
-  <section aria-label="Architecture block diagram and FPGA implementation power" style="margin:1.25rem 0 2.3rem">
-    <h2 style="font-size:clamp(1.75rem,3vw,2.3rem);letter-spacing:-.05em;margin:0 0 1rem">System architecture &amp; power evidence</h2>
+  <section class="chapter" id="architecture">
+    <p class="kicker">01 / Architecture</p>
+    <h2>From ECG samples to heart rate</h2>
+    <p>A fixed threshold can miss quieter beats or count noise as a heartbeat. I used a moving average and an adaptive threshold so the detector can follow changes in signal amplitude.</p>
     <figure class="case-media">
-      <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/cardioedge_architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size CardioEdge block diagram">
-        <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/cardioedge_architecture.svg" loading="lazy" alt="CardioEdge signal chain: 16-bit ECG source, four-sample digital filter, adaptive threshold heartbeat detector, RR-interval BPM and alerts, with Python and Vivado verification.">
-      </a>
-      <figcaption><strong>Block diagram.</strong> A readable system-level map of the complete RTL pipeline, verification and Vivado analysis. Select the image to view full size.</figcaption>
+      <a href="../assets/cardio/cardioedge_architecture.svg"><img src="../assets/cardio/cardioedge_architecture.svg" alt="CardioEdge block diagram from 16-bit input through filtering, adaptive detection, BPM calculation and verification"></a>
     </figure>
-    <figure class="case-media" style="margin-top:1rem">
-      <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/implementation_summary.svg" target="_blank" rel="noopener noreferrer" aria-label="Open final Vivado RTL timing and FPGA resource utilization summary">
-        <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/implementation_summary.svg" loading="lazy" alt="Final optimized RTL implementation: 20 megahertz clock, 1.618 nanoseconds positive worst setup slack, 807 LUTs and 247 registers on the selected Artix-7 device.">
-      </a>
-      <figcaption><strong>Final post-route evidence.</strong> Tool-report-derived visualization of <strong>807 LUTs</strong>, <strong>247 registers</strong> and <strong>+1.618 ns setup slack at 20 MHz</strong>. External interface delays remain unconstrained.</figcaption>
-    </figure>
-    <figure class="case-media" style="margin-top:1rem">
-      <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/estimated_fpga_power.svg" target="_blank" rel="noopener noreferrer" aria-label="Open detailed Vivado power estimate visualization">
-        <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/estimated_fpga_power.svg" loading="lazy" alt="Vivado low-confidence modeled FPGA power: 0.075 watt total, with 0.070 watt static and 0.005 watt dynamic power.">
-      </a>
-      <figcaption><strong>Power estimate visualized from Vivado's saved report.</strong> <strong>75 mW total, 70 mW static, 5 mW dynamic</strong>. <strong>Low confidence</strong> because activity estimates are incomplete. This figure is a report-based visualization, not a physical measurement.</figcaption>
-    </figure>
-  </section>
-  <section class="signal-flow" aria-labelledby="cardio-flow">
-    <h2 id="cardio-flow">Signal-processing architecture</h2>
-    <ol class="signal-steps">
-      <li><strong>MIT-BIH ECG</strong><span>360 Hz · signed 16-bit input</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>Digital ECG filter</strong><span>4-tap moving average</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>Adaptive detector</strong><span>Baseline correction · threshold · 72-sample refractory</span><i class="signal-link" aria-hidden="true"></i></li>
-      <li><strong>BPM &amp; alerts</strong><span>Beat intervals · rate flags</span><i class="signal-link" aria-hidden="true"></i></li>
-    </ol>
+    <div class="steps">
+      <div><h3>Filter the signal</h3><p>Python converts the 360 Hz recording to signed 16-bit samples. The Verilog filter averages four samples using addition and a two-bit shift.</p></div>
+      <div><h3>Detect a beat</h3><p>The detector tracks baseline drift and triples the average corrected magnitude. It limits the threshold to 400–1,200 and blocks repeat triggers for 72 samples.</p></div>
+      <div><h3>Calculate BPM</h3><p>The rate calculator divides 21,600 by the number of samples between beats. It flags rates below 60 BPM or above 100 BPM.</p></div>
+    </div>
+    <div class="links"><a href="{{projectGithub}}/tree/main/rtl">Verilog modules</a><a href="{{projectGithub}}/tree/main/testbench">Testbenches</a><a href="{{projectGithub}}/tree/main/python">Python reference</a></div>
   </section>
 
-  <p class="cardio-note"><strong>Verification scope:</strong> The <strong>98.68% F1</strong> is a <strong>five-record Python</strong> result. The <strong>100% F1</strong> is a <strong>single 10-second integrated RTL test</strong> (13/13 matches, ±150 ms tolerance), not the full dataset. Vivado numbers are post-route FPGA <strong>estimates</strong>; the 75 mW power estimate has <strong>low confidence</strong>. Physical FPGA deployment and clinical validation were not performed.</p>
-
-  <div class="case-grid">
-    <div class="case-figures">
-      <figure class="case-media">
-        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/01_real_ecg_signal.png.png" target="_blank" rel="noopener noreferrer" aria-label="Open real ECG waveform">
-          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/01_real_ecg_signal.png.png" loading="lazy" alt="Ten-second MIT-BIH ECG waveform with visible R peaks">
-        </a>
-        <figcaption><strong>Dataset evidence.</strong> Real 10-second ECG segment used as the baseline test stimulus.</figcaption>
-      </figure>
-      <figure class="case-media">
-        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/08_filter_performance.png" target="_blank" rel="noopener noreferrer" aria-label="Open ECG filter analysis">
-          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/08_filter_performance.png" loading="lazy" alt="Original ECG, artificially noisy ECG, and four-point filtered waveform comparison">
-        </a>
-        <figcaption><strong>DSP experiment.</strong> Comparison of original, injected-noise and filtered ECG signals.</figcaption>
-      </figure>
-      <figure class="case-media" style="margin-top:1rem">
-        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/05_alert_verification.png.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the real Vivado alert verification waveform">
-          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/05_alert_verification.png.jpg" loading="lazy" alt="Vivado waveform screenshot showing heart-rate alert verification with console tests passing.">
-        </a>
-        <figcaption><strong>Actual verification screenshot.</strong> Low/high alert test waveform captured during development; not a post-route result from the optimized detector.</figcaption>
-      </figure>
-      <figure class="case-media" style="margin-top:1rem">
-        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/09_integrated_noisy_ecg_simulation.png.png" target="_blank" rel="noopener noreferrer" aria-label="Open integrated ECG RTL simulation results">
-          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/09_integrated_noisy_ecg_simulation.png.png" loading="lazy" alt="Vivado integrated ECG testbench waveform and console results with 13 beats and a valid BPM reading.">
-        </a>
-        <figcaption><strong>Actual simulation screenshot.</strong> Earlier-stage RTL waveform and console output demonstrating heartbeat and BPM behavior. Final accuracy claims use the linked result files.</figcaption>
-      </figure>
+  <section class="chapter" id="validation">
+    <p class="kicker">02 / Verification</p>
+    <h2>Where did the detector make mistakes?</h2>
+    <div class="split-results">
+      <div><h3>Python · 3.25 million samples</h3>
+        <p>I compared 27 threshold settings across five MIT-BIH recordings. The best setting produced 11,260 true positives, 166 false positives and 135 missed beats. Sensitivity reached 98.82% and precision reached 98.55%.</p>
+        <p>Record 105 accounted for <strong>117 of the 166 false positives</strong>. I would start there when testing how well the RTL handles noisy inputs.</p>
+        <a href="cardioedge-demo.html#validation">Compare the 27 settings →</a>
+      </div>
+      <table><caption>Python detector by MIT-BIH record</caption><thead><tr><th>Record</th><th>Extra</th><th>Missed</th><th>F1</th></tr></thead>
+      <tbody>
+      <tr><td>100</td><td>1</td><td>0</td><td>99.98%</td></tr>
+      <tr><td>101</td><td>9</td><td>9</td><td>99.52%</td></tr>
+      <tr><td>103</td><td>9</td><td>3</td><td>99.71%</td></tr>
+      <tr class="focus"><td>105</td><td>117</td><td>65</td><td>96.50%</td></tr>
+      <tr><td>200</td><td>30</td><td>58</td><td>98.30%</td></tr>
+      </tbody></table>
     </div>
-    <div class="case-copy">
-      <section class="case-section">
-        <h2>Problem solved</h2>
-        <p>Fixed heartbeat thresholds are sensitive to amplitude shifts and baseline drift. CardioEdge explores a small integer-based processing pipeline so heartbeat detection can be expressed as registers, additions, shifts and comparisons rather than floating-point software alone.</p>
-      </section>
-      <section class="case-section">
-        <h2>Architecture &amp; digital design</h2>
-        <p>The RTL top module joins a signed 4-sample moving average, adaptive magnitude-based heartbeat detector and interval-based BPM calculator. The detector clips its adaptive threshold to 400–1200, applies a multiplier of 3 and suppresses duplicate detections using a 72-sample refractory counter. Rate alerts flag values below 60 or above 100 BPM.</p>
-      </section>
-      <section class="case-section">
-        <h2>Measured verification</h2>
-        <p>Across five MIT-BIH recordings, the Raspberry Pi Python reference processed <strong>3.25 million</strong> samples and obtained <strong>98.82% sensitivity, 98.55% precision and 98.68% F1</strong>. The integrated Verilog simulation matched <strong>13 of 13</strong> annotated beats on one ten-second segment, with <strong>3.632 ms</strong> mean match error.</p>
-      </section>
-      <section class="case-section">
-        <h2>FPGA-targeted implementation</h2>
-        <p>Vivado 2026.2 placed and routed the optimized RTL for Artix-7 XC7A35T-1. The design used <strong>807 LUTs and 247 registers</strong> and met the specified <strong>20 MHz</strong> register timing target with <strong>+1.618 ns</strong> worst setup slack. External I/O delay constraints were not specified; the <strong>75 mW</strong> power prediction is low confidence.</p>
-      </section>
-      <section class="case-section">
-        <h2>Applications &amp; takeaway</h2>
-        <p>A reproducible reference for biomedical digital-signal-processing coursework, RTL verification, FPGA-oriented prototyping and edge-system co-design. I learned to connect algorithm validation with RTL simulation and post-route timing evidence. This is an educational prototype, <strong>not a clinical device</strong>.</p>
-      </section>
+    <div class="result"><h3>Integrated RTL · 10 seconds of record 100</h3>
+      <p>The Icarus Verilog simulation matched all 13 annotated beats within ±150 ms, with a mean timing error of 3.632 ms. Each annotation could match only once. The full five-record RTL evaluation remains open.</p></div>
+    <div class="links"><a href="{{projectGithub}}/blob/main/results/optimized_validation.csv">Python results</a><a href="{{projectGithub}}/blob/main/results/integrated_heartbeat_results.csv">RTL beat log</a><a href="{{projectGithub}}/blob/main/testbench/tb_cardioedge_integrated.v">Integrated testbench</a></div>
+  </section>
+
+  <section class="chapter" id="implementation">
+    <p class="kicker">03 / FPGA implementation</p>
+    <h2>Meeting a 20 MHz clock target</h2>
+    <p>Vivado 2026.2 placed and routed the design for an Artix-7 XC7A35T-1. The analyzed setup paths met the 50 ns constraint with +1.618 ns of worst-case slack. External I/O delays remain unconstrained.</p>
+    <div class="pair">
+      <figure class="case-media"><a href="../assets/cardio/implementation_summary.svg"><img loading="lazy" src="../assets/cardio/implementation_summary.svg" alt="Post-route timing and FPGA utilization summary"></a><figcaption><strong>Logic utilization.</strong> The design uses 807 LUTs (3.88%) and 247 registers (0.59%).</figcaption></figure>
+      <figure class="case-media"><a href="../assets/cardio/power.webp"><img loading="lazy" src="../assets/cardio/power.webp" alt="Original Vivado power report showing the static and dynamic estimates"></a><figcaption><strong>Power estimate.</strong> Vivado estimates 70 mW static and 5 mW dynamic. It rates the estimate as low confidence because switching activity was modeled.</figcaption></figure>
     </div>
-  </div>
-
-  <div class="cardio-evidence-links" aria-label="CardioEdge evidence files">
-    <a href="https://github.com/Anish22-vs/CARDIOEDGE/blob/main/results/optimized_validation.csv">Five-record Python CSV</a>
-    <a href="https://github.com/Anish22-vs/CARDIOEDGE/blob/main/results/integrated_heartbeat_results.csv">Integrated RTL detections</a>
-    <a href="https://github.com/Anish22-vs/CARDIOEDGE/blob/main/vivado_reports/timing_summary.rpt">Latest timing report</a>
-    <a href="https://github.com/Anish22-vs/CARDIOEDGE/blob/main/vivado_reports/utilization.rpt">Latest utilization report</a>
-    <a href="https://github.com/Anish22-vs/CARDIOEDGE/blob/main/vivado_reports/power.rpt">Power estimate</a>
-  </div>
-
+    <div class="links"><a href="{{projectGithub}}/blob/main/vivado_reports/timing_summary.rpt">Timing report</a><a href="{{projectGithub}}/blob/main/vivado_reports/utilization.rpt">Utilization report</a><a href="{{projectGithub}}/blob/main/vivado_reports/power.rpt">Power report</a></div>
+  </section>
+  <section class="chapter">
+    <p class="kicker">04 / Design evidence</p>
+    <h2>Waveforms and simulation captures</h2>
+    <p>Select an image to inspect it at full resolution. The Vivado captures below document earlier development tests.</p>
+    <div class="pair gallery">
+<figure class="case-media"><a href="../assets/cardio/01_real_ecg_signal.png.png"><img loading="lazy" src="../assets/cardio/01_real_ecg_signal.png.png" alt="Ten seconds of ECG from MIT-BIH record 100"></a><figcaption>Ten seconds of ECG from MIT-BIH record 100</figcaption></figure>
+<figure class="case-media"><a href="../assets/cardio/08_filter_performance.png"><img loading="lazy" src="../assets/cardio/08_filter_performance.png" alt="Original, noisy and filtered ECG signals"></a><figcaption>Original, noisy and filtered ECG signals</figcaption></figure>
+<figure class="case-media"><a href="../assets/cardio/09_integrated_noisy_ecg_simulation.png.png"><img loading="lazy" src="../assets/cardio/09_integrated_noisy_ecg_simulation.png.png" alt="Integrated simulation with injected noise"></a><figcaption>Integrated simulation with injected noise</figcaption></figure>
+<figure class="case-media"><a href="../assets/cardio/05_alert_verification.png.jpg"><img loading="lazy" src="../assets/cardio/05_alert_verification.png.jpg" alt="Verification of the rate alerts in Vivado"></a><figcaption>Verification of the rate alerts in Vivado</figcaption></figure>    </div>
+    <div class="links"><a href="../assets/cardio/SCHEMATIC.png">Vivado schematic</a><a href="../assets/cardio/usage.webp">Resource breakdown</a><a href="{{projectGithub}}#reproducing-the-evaluation">Reproduce the evaluation</a></div>
+  </section>
+  <section class="chapter">
+    <p class="kicker">05 / Next steps</p>
+    <h2>From simulation to hardware</h2>
+    <p>This educational prototype uses recorded ECG data. I have yet to test it with a physical FPGA or ECG sensor. My next steps are to automate five-record RTL regression tests, constrain the external interfaces and use representative switching activity to refine the power estimate.</p>
+    <div class="actions"><a class="button primary" href="cardioedge-demo.html">Open signal lab →</a><a class="button secondary" href="{{projectGithub}}#readme">Read the README</a></div>
+  </section>
   <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="hardware-tea.html">Hardware TEA Encryption Core</a></nav>
 </main>
 <footer class="footer"><div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div></footer>
