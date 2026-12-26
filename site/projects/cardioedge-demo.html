@@ -4,26 +4,28 @@
 <link rel="stylesheet" href="../assets/cardio/lab.css">
 <header><div class="wrap"><strong><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" fill="#5cf2ca" rx="12"/><path d="M4 21h8l5-13 6 24 4-15 3 4h6" fill="none" stroke="#072225" stroke-width="2.6" stroke-linejoin="round"/></svg>Cardio<span>Edge</span></strong>
 <nav><a href="#lab">Signal lab</a><a href="#validation">Validation</a><a href="#fpga">FPGA</a><a href="#files">Project files</a></nav>
-<a href="cardioedge.html">Case study ↗</a></div></header>
+<a href="cardioedge.html">Case study →</a></div></header>
 <main class="wrap">
 <section id="lab">
-<div class="line"><div><small>01 / SIGNAL LAB</small><h1>ECG playback</h1></div>
+<div class="line"><div><h1>ECG signal lab</h1></div>
 <div class="actions"><button id="guide">Quick guide</button><button id="upload">↑ Import .mem</button><input type="file" id="file" accept=".mem,.txt" hidden></div></div>
+<div id="modes" role="group" aria-label="ECG scenarios"></div>
 <div id="msg" role="status"></div>
 <div class="dashboard">
 <article class="monitor">
 <div class="line"><h2 id="record">MIT-BIH · Record 100</h2><small id="status">● RTL REPLAY</small></div>
 <div class="legend"><span>━ ECG</span><em>● Detected beat</em><b>360 Hz</b></div>
+<div id="compact" aria-hidden="true"></div>
 <canvas id="plot" aria-label="ECG trace with detected beat positions"></canvas>
 <input id="seek" type="range" min="0" max="10" step="0.00001" value="0" aria-label="Seek ECG">
-<div class="controls"><button id="play" class="mint">▶ Play</button><button id="reset" aria-label="Rewind to start">↺</button><b id="time"></b>
+<div class="controls"><button id="play" class="mint">Play</button><button id="reset" aria-label="Rewind to start">Reset</button><b id="time"></b>
 <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
-<p id="caption">Beat times and BPM from the integrated RTL log. The trace illustrates beat timing. <a href="#files">Original ECG plot ↗</a></p>
+<p id="caption">Beat times and BPM from the integrated RTL log. The trace is illustrative. BPM reflects the previous interval. <a href="#files">Original ECG plot →</a></p>
 </article>
-<article class="side"><small>BEAT INSPECTOR</small><div class="big"><span id="rate"></span> BPM</div><div id="alert"></div>
+<article class="side"><small>HEART RATE</small><div class="big"><span id="rate"></span> BPM</div><div id="alert" role="status"></div><div class="scale"><i id="needle"></i></div><div class="limits"><span>Low &lt; 60</span><span>60–100</span><span>High &gt; 100</span></div>
 <div class="line"><label>Beat count</label><b id="count"></b></div><div class="line"><label>Sample index</label><b id="sample"></b></div><div class="line"><label>Last RR interval</label><b id="rr"></b></div>
 <p>Select a beat to inspect it</p><div id="picks"></div></article></div>
-<div class="line sub"><h2>Processing pipeline</h2><a href="#fpga">Block diagram ↗</a></div>
+<div class="line sub"><h2>Processing pipeline</h2><a href="#fpga">Block diagram →</a></div>
 <div id="stages"></div><div id="explain"></div>
 </section>
 <section hidden id="validation"><small>02 / VERIFICATION</small><h1>Detection results</h1>
@@ -36,7 +38,7 @@
 <div class="pair"><article><h2>Estimated on-chip power</h2><div class="big">75 mW</div><div class="bar"></div><p>70 mW static · 5 mW dynamic</p>Vivado vectorless estimate, low confidence. No physical board measurement.<div id="power"></div></article>
 <article><h2>Post-route timing &amp; utilization</h2><div class="big">+1.618 ns</div>Setup slack at 20 MHz · 50 ns constraint<p>807 LUTs (3.88%) · 247 registers (0.59%). External I/O delays were unconstrained.</p><div id="usage"></div></article></div></section>
 <section hidden id="files"><small>04 / SOURCE &amp; EVIDENCE</small><h1>Project files</h1><div id="links"></div><div id="gallery" class="pair"></div></section>
-<footer class="line"><div>Anish Kuchipudi · Educational simulation only · No clinical use</div><a href="https://github.com/Anish22-vs/CARDIOEDGE">GitHub ↗</a></footer>
+<footer class="line"><div>Anish Kuchipudi · Educational simulation only · No clinical use</div><a href="https://github.com/Anish22-vs/CARDIOEDGE">GitHub →</a></footer>
 </main>
-<dialog><button id="close" style="float:right">Close</button><h2>Demo walkthrough</h2><ol><li>Press Play to replay the ten-second RTL log. The first two BPM entries are zero while the calculator initializes.</li><li>Pause or pick beat 9. Compare its interval with the logged BPM, which reflects the previous interval at the heartbeat pulse.</li><li>Explore the four processing stages. Compare Python runs under Validation and open the original Vivado reports under FPGA.</li><li>For real sample processing, import ecg_samples.mem from python/ecg_to_mem.py. Use 3,600 signed 16-bit hex words at 360 Hz. Processing stays in your browser.</li></ol></dialog>
+<dialog><button id="close" style="float:right">Close</button><h2>Demo walkthrough</h2><ol><li>Choose Normal, Bradycardia or Tachycardia to start a synthetic test. Wait for the second beat to see the rate. Select RTL replay and press Play to replay the ten-second RTL log. The first two BPM entries are zero while the calculator initializes.</li><li>In RTL replay, pause or pick beat 9. Compare its interval with the logged BPM, which reflects the previous interval at the heartbeat pulse.</li><li>Explore the four processing stages. Compare Python runs under Validation and open the original Vivado reports under FPGA.</li><li>For real sample processing, import ecg_samples.mem from python/ecg_to_mem.py. Use 3,600 signed 16-bit hex words at 360 Hz. Processing stays in your browser.</li></ol></dialog>
 <script src="../assets/cardio/data.js"></script><script src="../assets/cardio/lab.js"></script></html>
