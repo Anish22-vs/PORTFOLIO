@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="530" viewBox="0 0 1140 530" role="img" aria-labelledby="title desc">
+<title id="title">CardioEdge Vivado post-route timing and FPGA utilization summary</title>
+<desc id="desc">For Xilinx Artix-7 XC7A35T-1 Vivado shows 20 MHz clock, 1.618 ns positive worst setup slack, zero failing setup endpoints, 807 of 20800 LUTs, and 247 of 41600 slice registers. External I/O path timing is not fully constrained.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07121b"/><stop offset="1" stop-color="#142025"/></linearGradient><linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b6f77d"/><stop offset="1" stop-color="#4ed9bf"/></linearGradient><style>.body{font-family:Arial,sans-serif}.title{fill:#f0f7ef;font-size:32px;font-weight:bold}.subtitle{fill:#9fb5b5;font-size:18px}.label{fill:#9fbdbb;font-size:20px}.value{fill:#e6fce6;font-size:43px;font-weight:bold}.percent{fill:#bff59f;font-size:21px;font-weight:bold}.note{fill:#a8bfbf;font-size:16px}</style></defs>
+<rect width="1140" height="530" rx="26" fill="url(#bg)"/>
+<g class="body">
+<text x="52" y="62" class="title">CARDIOEDGE / FPGA IMPLEMENTATION</text><text x="52" y="95" class="subtitle">Vivado 2026.2 • Routed XC7A35T-1 design • Tool-report-derived visualization</text>
+<rect x="50" y="136" width="318" height="144" rx="18" fill="#112b2c" stroke="#3e6966"/>
+<rect x="411" y="136" width="318" height="144" rx="18" fill="#112b2c" stroke="#3e6966"/>
+<rect x="772" y="136" width="318" height="144" rx="18" fill="#112b2c" stroke="#3e6966"/>
+<text x="75" y="173" class="label">Target clock</text><text x="75" y="229" class="value">20 MHz</text><text x="75" y="257" class="note">50 ns period</text>
+<text x="436" y="173" class="label">Worst setup slack</text><text x="436" y="229" class="value">+1.618 ns</text><text x="436" y="257" class="note">0 failing setup endpoints</text>
+<text x="797" y="173" class="label">Total negative slack</text><text x="797" y="229" class="value">0.000 ns</text><text x="797" y="257" class="note">Constraints met on analyzed paths</text>
+<text x="52" y="336" class="label">Slice LUT utilization</text><text x="1080" y="336" text-anchor="end" class="percent">807 / 20,800 • 3.88%</text>
+<rect x="50" y="352" width="1037" height="24" rx="12" fill="#254044"/>
+<rect x="50" y="352" width="40.25" height="24" rx="12" fill="url(#green)"/>
+<text x="52" y="421" class="label">Slice register utilization</text><text x="1080" y="421" text-anchor="end" class="percent">247 / 41,600 • 0.59%</text>
+<rect x="50" y="438" width="1037" height="24" rx="12" fill="#254044"/>
+<rect x="50" y="438" width="7" height="24" rx="3" fill="url(#green)"/>
+<text x="50" y="501" class="note">Source: vivado_reports/timing_summary.rpt and utilization.rpt. External input/output delays not specified; no physical FPGA test.</text>
+</g></svg>
