@@ -61,6 +61,21 @@
     <div class="cardio-stat"><strong>+1.618 ns</strong><span>Post-route setup slack · 20 MHz target</span></div>
   </section>
 
+  <section aria-label="Architecture block diagram and FPGA implementation power" style="margin:1.25rem 0 2.3rem">
+    <h2 style="font-size:clamp(1.75rem,3vw,2.3rem);letter-spacing:-.05em;margin:0 0 1rem">System architecture &amp; power evidence</h2>
+    <figure class="case-media">
+      <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/cardioedge_architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size CardioEdge block diagram">
+        <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/cardioedge_architecture.svg" loading="lazy" alt="CardioEdge signal chain: 16-bit ECG source, four-sample digital filter, adaptive threshold heartbeat detector, RR-interval BPM and alerts, with Python and Vivado verification.">
+      </a>
+      <figcaption><strong>Block diagram.</strong> A readable system-level map of the complete RTL pipeline, verification and Vivado analysis. Select the image to view full size.</figcaption>
+    </figure>
+    <figure class="case-media" style="margin-top:1rem">
+      <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/estimated_fpga_power.svg" target="_blank" rel="noopener noreferrer" aria-label="Open detailed Vivado power estimate visualization">
+        <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/docs/estimated_fpga_power.svg" loading="lazy" alt="Vivado low-confidence modeled FPGA power: 0.075 watt total, with 0.070 watt static and 0.005 watt dynamic power.">
+      </a>
+      <figcaption><strong>Power estimate visualized from Vivado's saved report.</strong> <strong>75 mW total, 70 mW static, 5 mW dynamic</strong>. <strong>Low confidence</strong> because activity estimates are incomplete. This figure is a report-based visualization, not a physical measurement.</figcaption>
+    </figure>
+  </section>
   <section class="signal-flow" aria-labelledby="cardio-flow">
     <h2 id="cardio-flow">Signal-processing architecture</h2>
     <ol class="signal-steps">
@@ -86,6 +101,18 @@
           <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/08_filter_performance.png" loading="lazy" alt="Original ECG, artificially noisy ECG, and four-point filtered waveform comparison">
         </a>
         <figcaption><strong>DSP experiment.</strong> Comparison of original, injected-noise and filtered ECG signals.</figcaption>
+      </figure>
+      <figure class="case-media" style="margin-top:1rem">
+        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/05_alert_verification.png.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the real Vivado alert verification waveform">
+          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/05_alert_verification.png.jpg" loading="lazy" alt="Vivado waveform screenshot showing heart-rate alert verification with console tests passing.">
+        </a>
+        <figcaption><strong>Actual verification screenshot.</strong> Low/high alert test waveform captured during development; not a post-route result from the optimized detector.</figcaption>
+      </figure>
+      <figure class="case-media" style="margin-top:1rem">
+        <a href="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/09_integrated_noisy_ecg_simulation.png.png" target="_blank" rel="noopener noreferrer" aria-label="Open integrated ECG RTL simulation results">
+          <img src="https://raw.githubusercontent.com/Anish22-vs/CARDIOEDGE/main/results/09_integrated_noisy_ecg_simulation.png.png" loading="lazy" alt="Vivado integrated ECG testbench waveform and console results with 13 beats and a valid BPM reading.">
+        </a>
+        <figcaption><strong>Actual simulation screenshot.</strong> Earlier-stage RTL waveform and console output demonstrating heartbeat and BPM behavior. Final accuracy claims use the linked result files.</figcaption>
       </figure>
     </div>
     <div class="case-copy">
