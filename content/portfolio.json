@@ -94,6 +94,23 @@
   ],
   "projects": [
     {
+      "slug": "cardioedge",
+      "title": "CardioEdge — ECG Detection RTL",
+      "github": "https://github.com/Anish22-vs/CARDIOEDGE",
+      "accent": "tea",
+      "label": "VLSI · FPGA-targeted ECG processing",
+      "result": "98.68% F1 · Python",
+      "note": "13/13 RTL beats · 807 LUTs · 20 MHz",
+      "description": "Developed a Verilog ECG pipeline with moving-average filtering, adaptive heartbeat detection, BPM and rate alerts. Validated Python reference on 3.25M MIT-BIH samples and matched 13/13 beats in a 10-second integrated RTL simulation. Verified FPGA-targeted timing in Vivado without a physical board.",
+      "tools": [
+        "Verilog RTL",
+        "Icarus Verilog",
+        "Vivado 2026.2",
+        "Python",
+        "Raspberry Pi"
+      ]
+    },
+    {
       "slug": "bathsafe",
       "live": "https://bathsafe-msdo.vercel.app/",
       "title": "BathSafe — Embedded IoT Safety System",
