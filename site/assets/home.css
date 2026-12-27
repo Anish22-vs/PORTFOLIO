@@ -370,3 +370,22 @@
   72% { opacity: .8; transform: scaleX(1); }
   to { opacity: 0; transform: scaleX(1); }
 }
+
+/* Hack With Hyderabad */
+
+.hero-inner .finalist{position:relative;overflow:hidden;max-width:100%;font-size:clamp(10px,2.65vw,14px);min-height:40px;padding:8px 16px!important;background:#baff6810;border-color:#b9e98340!important;justify-content:center}
+.finalist svg{flex:none;width:19px;height:19px}
+@media(prefers-reduced-motion:no-preference){
+.finalist:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#e3ffa938,transparent 65%);transform:translateX(-110%);animation:glint3 6s 1s infinite;pointer-events:none}
+.finalist svg{animation:cup3 6s 1s infinite;transform-origin:50% 85%}
+@keyframes glint3{25%,100%{transform:translateX(110%)}}
+@keyframes cup3{0%,18%,100%{transform:none}6%{transform:rotate(-12deg) scale(1.14);filter:drop-shadow(0 0 5px var(--accent))}12%{transform:rotate(9deg)}}
+}
+.win3{display:grid;grid-template-columns:1fr 135px;align-items:center;gap:28px;max-width:1050px;margin:auto;padding:clamp(18px,3vw,32px);border:1px solid #404143;border-radius:20px;background:linear-gradient(#161719,#0b0c0e);color:#bcbec0;font-size:16px;line-height:1.55}
+.win3 small,.win3 div.meta3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:12px/1.5 var(--mono)}
+.win3 small{border-radius:30px;background:#fafafa;color:#111;padding:4px 12px;text-transform:uppercase;font-size:11px;gap:6px}
+.win3 h3{font-size:clamp(21px,2.3vw,29px);letter-spacing:-.04em;line-height:1.2;color:white;margin:16px 0 10px}
+.win3 strong{color:#fff}.win3 aside{display:flex;flex-direction:column;gap:9px}.win3 a,.win3 a:first-child{background:white;color:black}.win3 a:hover{border-color:var(--accent)}
+
+@media(max-width:720px){.win3{grid-template-columns:1fr;gap:15px;font-size:15px}.win3 aside{flex-direction:row;flex-wrap:wrap}.win3 a{font-size:12px}}
+

@@ -1,7 +1,7 @@
 {
   "profile": {
-    "summary": "VLSI-focused ECE student at SRM University-AP with experience in Verilog RTL, self-checking testbenches and ESP32-based IoT. Familiar with Vivado and Cadence, with an interest in Generative AI and its engineering applications. Seeking internships in VLSI verification, embedded systems or IoT.",
-    "role": "VLSI Design, Verification, Embedded Systems & Generative AI",
+    "summary": "I’m an ECE student specializing in VLSI design. I design and verify digital circuits in Verilog, build embedded systems, and use AI agents to automate workflows. I’m seeking a Summer 2027 internship in RTL verification or embedded systems.",
+    "role": "VLSI Design & Verification · Embedded Systems",
     "location": "Guntur, Andhra Pradesh, India",
     "email": "anishkuchipudi@gmail.com",
     "phone": "+916303843416",
@@ -37,15 +37,14 @@
   "achievements": [],
   "toolStrip": [
     "Verilog RTL",
-    "Xilinx Vivado",
-    "ESP32",
-    "MATLAB",
-    "Python",
+    "Vivado",
     "Icarus Verilog",
-    "Simulink",
-    "Cadence",
-    "C / Arduino C++",
-    "NumPy"
+    "Embedded C++",
+    "ESP32",
+    "Raspberry Pi",
+    "Python",
+    "MATLAB",
+    "Agentic AI"
   ],
   "skills": [
     {
@@ -53,40 +52,35 @@
       "tools": [
         "Verilog HDL",
         "FSM design",
-        "RTL simulation",
         "Self-checking testbenches",
         "Vivado",
-        "Icarus Verilog",
-        "Cadence"
+        "Icarus Verilog"
       ]
     },
     {
       "title": "Embedded & IoT",
       "tools": [
+        "Embedded C++",
         "ESP32",
-        "C / Arduino C++",
-        "Sensor integration",
-        "Blynk",
-        "Firebase"
+        "Arduino",
+        "Raspberry Pi",
+        "I2C / UART"
       ]
     },
     {
-      "title": "Scientific computing",
+      "title": "Programming & tools",
       "tools": [
         "Python",
+        "JavaScript",
         "MATLAB",
-        "Simulink",
-        "NumPy",
-        "scikit-image"
+        "Git"
       ]
     },
     {
-      "title": "AI & machine learning",
+      "title": "AI & automation",
       "tools": [
         "Agentic AI",
-        "Multi-agent workflows",
-        "LLM integration",
-        "Hindsight agent memory",
+        "Workflow automation",
         "Logistic regression",
         "Model evaluation"
       ]

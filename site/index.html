@@ -42,11 +42,12 @@
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
     <div class="nav-profiles">
-      <a href="{{linkedin}}">LinkedIn</a>
-      <a class="nav-github" href="{{github}}">GitHub</a>
+      <a href="{{linkedin}}"><svg aria-hidden="true" width="17" height="17" style="display:inline-block;vertical-align:-.16em;margin-right:6px;flex:none" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M2 0H22Q24 0 24 2V22Q24 24 22 24H2Q0 24 0 22V2Q0 0 2 0ZM3.5 9V20.5H7V9ZM5.25 3.3a2.06 2.06 0 1 0 .01 0ZM9.5 9V20.5H13V14.6C13 11.1 17.1 11 17.1 14.6V20.5H20.6V13.6C20.6 7.9 15.1 7.6 12.9 10.5V9Z"/></svg>LinkedIn</a>
+      <a class="nav-github" href="{{github}}"><svg aria-hidden="true" width="17" height="17" style="display:inline-block;vertical-align:-.16em;margin-right:6px;flex:none" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</a>
     </div>
   </nav>
 </header>
@@ -55,6 +56,7 @@
   <section class="hero" id="home" aria-labelledby="name">
     <div class="wrap hero-inner">
       <p class="hero-education">{{discipline}}</p>
+      <a class="kicker finalist" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:40px;padding:5px 12px;margin:10px 0" href="#achievements"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M7 21h10"/></svg>Hack With Hyderabad · National Finalist</a>
       <h1 id="name">Anish <span>Kuchipudi</span></h1>
       <p class="hero-location"><span>{{university}}</span><span class="hero-location-divider" aria-hidden="true">·</span><span>{{location}}</span></p>
       <p class="role">{{role}}</p>
@@ -114,6 +116,31 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="achievements">
+<div class="wrap">
+<div class="section-heading">
+<h2>Achievements</h2>
+</div>
+<article class="win3">
+<div>
+<div class="meta3">
+<small>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M7 21h10"/>
+</svg>National Finalist</small> Microsoft Office, Hyderabad · 2026</div>
+<h3>Hack With Hyderabad — National Finalist</h3>
+<p>Our team placed among the <strong>top 50 teams</strong> in a field of <strong>22,000 participants</strong>.</p>
+<p style="margin-top:10px">Developed ScarTrace with a teammate to assess semiconductor supply-chain risks. Five AI agents analyzed wafer data and supplier history, matching <strong>25/25 expected verdicts</strong> in synthetic tests.</p>
+</div>
+<aside>
+<a href="projects/scartrace.html">View project →</a>
+<a href="https://github.com/Scartrace/scartrace">GitHub</a>
+<a href="https://scartrace.vercel.app/">Live demo ↗</a>
+</aside>
+</article>
+</div>
+</section>
 
   <section class="section" id="certifications" aria-labelledby="certifications-title">
     <div class="wrap">
