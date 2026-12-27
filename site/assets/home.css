@@ -419,3 +419,15 @@
   .award-links .button:hover { transform: translateY(-2px); }
   @keyframes award-glow { 50% { box-shadow: 0 0 22px #bcff7712; border-color: #506344; } }
 }
+
+/* Stretch each existing case-study link across its own project card. */
+.projects [data-project-card] { position: relative; isolation: isolate; }
+.projects [data-project-card] > .result-preview { position: static; }
+.projects [data-project-card] > .result-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.projects [data-project-card] .card-actions a { position: relative; z-index: 2; }
