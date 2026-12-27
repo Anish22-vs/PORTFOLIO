@@ -89,19 +89,18 @@
   "projects": [
     {
       "slug": "cardioedge",
-      "title": "CardioEdge — ECG Detection RTL",
+      "title": "CardioEdge — RTL Verification & FPGA Implementation",
       "github": "https://github.com/Anish22-vs/CARDIOEDGE",
       "accent": "tea",
-      "label": "VLSI · FPGA-targeted ECG processing",
-      "result": "98.68% F1 · Python",
-      "note": "13/13 RTL beats · 807 LUTs · 20 MHz",
-      "description": "Developed a Verilog ECG pipeline with moving-average filtering, adaptive heartbeat detection, BPM and rate alerts. Validated Python reference on 3.25M MIT-BIH samples and matched 13/13 beats in a 10-second integrated RTL simulation. Verified FPGA-targeted timing in Vivado without a physical board.",
+      "label": "VLSI · Verilog RTL · Artix-7",
+      "result": "13/13 beats",
+      "note": "10 s RTL simulation · MIT-BIH record 100",
+      "description": "Designed a 16-bit ECG datapath and verified beat detection in Icarus Verilog. Vivado reported +1.618 ns setup slack at 20 MHz after routing, using 807 LUTs and 247 registers.",
       "tools": [
-        "Verilog RTL",
+        "Verilog HDL",
+        "RTL simulation",
         "Icarus Verilog",
-        "Vivado 2026.2",
-        "Python",
-        "Raspberry Pi"
+        "Vivado"
       ]
     },
     {
