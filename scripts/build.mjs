@@ -47,28 +47,31 @@ function timelineEntry(entry) {
 }
 
 function projectCard(project) {
-  const fields = { ...project, github: https(project.github), route: 'projects/' + project.slug + '.html' };
+  const fields = { ...project, year: project.year || '', github: https(project.github), route: 'projects/' + project.slug + '.html' };
+  const demo = project.live === 'projects/cardioedge-demo.html' ? project.live : project.live && https(project.live);
   return render(`
 <article class="card" data-project-card="{{slug}}">
-  <a class="result-preview {{accent}}" href="{{route}}" aria-label="Case study for {{title}}">
-    <span class="result-label">{{label}}</span>
-    <strong>{{result}}</strong>
-    <span class="result-note">{{note}}</span>
+  <a class="project-cover" href="{{route}}" aria-label="View {{title}} details">
+    <img src="assets/{{cover}}" alt="" loading="lazy" decoding="async">
+    <!-- content:badge -->
+    <span class="open-project" aria-hidden="true">↗</span>
   </a>
   <div class="card-body">
+    <div class="project-meta"><span>{{label}}</span><span>{{year}}</span></div>
     <h3>{{title}}</h3>
     <p class="card-text">{{description}}</p>
     <ul class="tags" aria-label="Technologies"><!-- content:technologies --></ul>
     <div class="card-actions">
-      <a href="{{route}}" aria-label="Read case study for {{title}}">Case study</a>
+      <a class="details-link" href="{{route}}" aria-label="View {{title}} details">View details <span aria-hidden="true">→</span></a>
+      <a class="source-link" href="{{github}}" aria-label="{{title}} source on GitHub"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/></svg>Source</a>
       <!-- content:live -->
-      <a href="{{github}}" aria-label="GitHub repository for {{title}}">GitHub</a>
     </div>
   </div>
 </article>`.trim(), fields, {
-  technologies: items(project.tools),
-  live: project.live ? `<a href="${escape(https(project.live))}" aria-label="Open {{title}} live app">Live app</a>` : ''
-});
+    badge: project.featured ? '<span class="featured-mark">★ Featured</span>' : '',
+    technologies: items(project.tools.slice(0, 4)),
+    live: demo ? '<a href="' + escape(demo) + '" aria-label="Open {{title}} demo">Demo ↗</a>' : ''
+  });
 }
 
 const { profile, education, research, internships, achievements, projects, toolStrip, skills } = data;

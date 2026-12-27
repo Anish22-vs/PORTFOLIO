@@ -89,47 +89,54 @@
   "projects": [
     {
       "slug": "cardioedge",
-      "title": "CardioEdge — RTL Verification & FPGA Implementation",
+      "title": "CardioEdge",
       "github": "https://github.com/Anish22-vs/CARDIOEDGE",
       "accent": "tea",
-      "label": "VLSI · Verilog RTL · Artix-7",
+      "label": "VLSI · RTL verification",
       "result": "13/13 beats",
       "note": "10 s RTL simulation · MIT-BIH record 100",
-      "description": "Designed a 16-bit ECG datapath and verified beat detection in Icarus Verilog. Vivado reported +1.618 ns setup slack at 20 MHz after routing, using 807 LUTs and 247 registers.",
+      "description": "Verified 13/13 beats in a 10-second RTL simulation. The 16-bit ECG design met its 20 MHz target with +1.618 ns setup slack.",
       "tools": [
         "Verilog HDL",
         "RTL simulation",
         "Icarus Verilog",
         "Vivado"
-      ]
+      ],
+      "cover": "cardio/09_integrated_noisy_ecg_simulation.png.png",
+      "featured": true,
+      "year": "2026",
+      "live": "projects/cardioedge-demo.html"
     },
     {
       "slug": "bathsafe",
       "live": "https://bathsafe-msdo.vercel.app/",
-      "title": "BathSafe — Embedded IoT Safety System",
+      "title": "BathSafe",
       "github": "https://github.com/Anish22-vs/BATHSAFE-",
       "accent": "bathsafe",
-      "label": "AWS Winter Hackathon · Hardware integration",
+      "label": "Embedded systems · IoT",
       "result": "Arduino → Raspberry Pi → Web Application",
       "note": "4 sensor modules · 15-minute check-in · 5 acknowledged event types",
-      "description": "Built and tested a 4-sensor Arduino safety prototype, using PIR and ultrasonic readings to infer doorway crossings. Integrated a Raspberry Pi Python gateway to send signed sensor events to a caregiver check-in dashboard; CO alerts are simulated.",
+      "description": "Built a camera-free safety system using four sensors and a Raspberry Pi gateway. A 15-minute timeout triggers an occupancy alert.",
       "tools": [
         "Arduino Uno",
         "Raspberry Pi",
         "Embedded C++",
         "Python",
         "IoT"
-      ]
+      ],
+      "cover": "bathsafe-timer.jpg",
+      "featured": true,
+      "year": "2026"
     },
     {
       "slug": "scartrace",
       "title": "ScarTrace",
       "github": "https://github.com/Scartrace/scartrace",
       "accent": "learnwise",
-      "label": "HackWithHyderabad 4.0 · Semiconductor quality",
+      "label": "National finalist · Agentic AI",
       "result": "25/25 expected verdicts matched",
       "note": "Synthetic calibration · 5 specialist agents",
-      "description": "Multi-agent semiconductor inspection console combining UCI SECOM wafer sensor drift, 3-hop supplier memory and time-aware quality policies. Compared routine checks with memory-assisted decisions across 25 synthetic shipment scenarios.",
+      "description": "Developed a five-agent semiconductor risk platform that matched 25/25 synthetic test verdicts. Top 50 team at Hack With Hyderabad.",
       "tools": [
         "Agentic AI",
         "Hindsight",
@@ -137,111 +144,122 @@
         "FastAPI",
         "Next.js"
       ],
-      "live": "https://scartrace.vercel.app/"
+      "live": "https://scartrace.vercel.app/",
+      "cover": "scartrace/01-shipment-intake.webp",
+      "featured": true,
+      "year": "2026"
     },
     {
       "slug": "hardware-tea",
-      "title": "Hardware TEA Encryption Core",
+      "title": "TEA Encryption Core",
       "github": "https://github.com/Anish22-vs/hardware-tea-encryption",
       "accent": "tea",
-      "label": "Verilog simulation",
+      "label": "Digital design · RTL",
       "result": "2 checks passed",
       "note": "Encryption and decryption",
-      "description": "A 64-bit Verilog TEA core with a shared round datapath.",
+      "description": "Designed a 64-bit Verilog core with a shared datapath and a three-state FSM. Both known-answer and round-trip checks passed.",
       "tools": [
         "Verilog",
         "Vivado"
-      ]
+      ],
+      "cover": "tea-waveform.webp"
     },
     {
       "slug": "smart-motor",
-      "title": "Smart Motor Monitor",
+      "title": "Smart Motor",
       "github": "https://github.com/Anish22-vs/smart-motor-iot",
       "accent": "motor",
-      "label": "ESP32 stall test",
+      "label": "IoT · Condition monitoring",
       "result": "130 mA",
       "note": "Recorded motor current",
-      "description": "An ESP32 prototype for fault alerts and remote motor control.",
+      "description": "Detected motor stalls with an ESP32. Bench tests showed current rising from 41 to 130 mA, above the 100 mA alert threshold.",
       "tools": [
         "ESP32",
         "Arduino C++"
-      ]
+      ],
+      "cover": "motor-prototype.webp"
     },
     {
       "slug": "arduino-motion-alert",
-      "title": "Service Counter Arrival Alert",
+      "title": "Service Counter Alert",
       "github": "https://github.com/Anish22-vs/arduino-projects",
       "accent": "arduino",
-      "label": "Arduino Uno · Embedded prototype",
+      "label": "Embedded systems",
       "result": "One beep per motion event",
       "note": "Camera-free · Numbered serial alerts",
-      "description": "An Arduino prototype for staff who can’t always see the counter. It uses PIR motion sensing, a local LED and buzzer, and numbered serial events.",
+      "description": "Used PIR sensing and non-blocking Arduino timing to trigger one audible alert per motion event and log arrivals over serial.",
       "tools": [
         "Arduino Uno",
         "C++",
         "PIR sensor",
         "millis()"
-      ]
+      ],
+      "cover": "arduino-motion-hardware.jpg"
     },
     {
       "slug": "crop-thresholding",
-      "title": "Multilevel Crop Image Thresholding",
+      "title": "Crop Image Thresholding",
       "github": "https://github.com/Anish22-vs/rmce-chio-crop-thresholding",
       "accent": "crop",
-      "label": "Crop segmentation",
+      "label": "Image processing · Research",
       "result": "PSNR · SSIM",
       "note": "Wheat and banana-leaf results",
-      "description": "R-MCE and CHIO selected thresholds for crop image segmentation.",
+      "description": "Compared RMCE and CHIO segmentation on wheat and banana leaves using PSNR, SSIM and runtime.",
       "tools": [
         "Python",
         "MATLAB"
-      ]
+      ],
+      "cover": "crop-wheat.webp"
     },
     {
       "slug": "learnwise",
       "title": "Learnwise",
       "github": "https://github.com/Anish22-vs/PERSONALIZED-LEARNING-",
       "accent": "learnwise",
-      "label": "Learnwise · Campus Edition",
+      "label": "Software · Adaptive learning",
       "result": "Adaptive practice",
       "note": "From course PDFs to timed quizzes",
-      "description": "A study planner that brings Google Classroom assignments and Drive PDFs together so students can plan free periods and practise with quizzes.",
+      "description": "Combined Classroom assignments, Drive PDFs and adaptive practice. Synthetic tests showed a 16% reduction in Brier score.",
       "tools": [
         "JavaScript",
         "Logistic regression",
         "PDF.js",
         "Tesseract.js"
-      ]
+      ],
+      "cover": "learnwise-dashboard.webp",
+      "live": "https://learnwise-study-planner.vercel.app/"
     },
     {
       "slug": "pid-controller",
-      "title": "DC Motor Speed Control with PID",
+      "title": "DC Motor Speed Control",
       "github": "https://github.com/Anish22-vs/PID-CONTROLLER-",
       "accent": "motor",
-      "label": "Control systems · Simulation",
+      "label": "Control systems",
       "result": "PID speed tracking",
       "note": "Small overshoot, settles near the target",
-      "description": "A second-year team project that modeled and simulated DC motor speed control with PID feedback.",
+      "description": "Modeled a DC motor in Simulink and simulated how PID feedback tracks a target speed.",
       "tools": [
         "MATLAB",
         "Simulink",
         "Control System Toolbox"
-      ]
+      ],
+      "cover": "pid-controller-scope.webp"
     },
     {
       "slug": "socket-programming",
-      "title": "Socket Programming in Python",
+      "title": "Socket Programming",
       "github": "https://github.com/Anish22-vs/SOCKET-PROGRAMMING-",
       "accent": "learnwise",
-      "label": "Python · Networking",
+      "label": "Networking · Python",
       "result": "TCP & UDP",
       "note": "Local message exchange and threaded clients",
-      "description": "A second-year Python project covering TCP request and response, UDP datagrams, and a thread-per-client TCP server.",
+      "description": "Built TCP and UDP examples and a threaded TCP server that handles multiple clients concurrently.",
       "tools": [
         "Python",
         "socket",
         "threading"
-      ]
+      ],
+      "cover": "socket-programming/code-and-output.webp"
     }
   ]
 }
