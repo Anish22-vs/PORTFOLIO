@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="RTL design and verification of a SECDED memory subsystem: 23,552 exhaustive cases passed, 119 LUTs, 223 registers and +3.722 ns synthesis-stage setup slack at a 100 MHz target.">
+  <meta property="og:title" content="RTL Implementation of a Self-Correcting Memory System | Anish Kuchipudi">
+  <meta property="og:description" content="SECDED ECC, fault injection, automatic scrubbing, genuine Vivado simulation and synthesis evidence.">
+  <meta property="og:type" content="website">
+  <title>RTL Implementation of a Self-Correcting Memory System | Anish Kuchipudi</title>
+  <link rel="icon" href="../assets/icon.png?v=ak" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/project-transitions.js" blocking="render"></script>
+  <script src="../assets/portfolio-details.js" defer></script>
+  <link rel="stylesheet" href="../assets/cardio/case.css">
+  <style>
+    .memory-case .case-heading h1 {font-size:clamp(2.4rem,5.6vw,4.65rem);line-height:1.04;letter-spacing:-.055em}
+    .memory-case .case-heading {max-width:65rem}
+    .memory-case .table-scroll {overflow-x:auto;margin:1rem 0;max-width:100%}
+    .memory-case th,.memory-case td {vertical-align:top}
+    .memory-case .module-table {table-layout:auto}
+    .memory-case .module-table th,.memory-case .module-table td {text-align:left;overflow-wrap:anywhere}
+    .memory-case .module-table td:first-child {font-weight:600}
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="monogram" href="../" aria-label="Anish Kuchipudi home">AK</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#projects">Projects</a>
+    <a href="../#skills">Skills</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#contact">Contact</a>
+    <div class="nav-profiles">
+      <a href="{{linkedin}}">LinkedIn</a>
+      <a class="nav-github" href="{{github}}">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap case memory-case">
+  <a class="back" href="../#projects">All projects</a>
+  <header class="case-heading">
+    <p class="kicker">VLSI · RTL verification · Memory reliability</p>
+    <h1>RTL Implementation of a Self-Correcting Memory System</h1>
+    <p class="case-lede">A Verilog memory subsystem that corrects any single-bit error, detects any two-bit error and automatically repairs a correctable stored word on read.</p>
+    <p class="muted">Exhaustive SystemVerilog verification in Icarus Verilog and Vivado XSIM, followed by Artix-7 synthesis and synthesis-stage timing analysis in Vivado 2026.2.</p>
+    <div class="actions">
+      <a class="button primary" href="#verification">Verification results ↓</a>
+      <a class="button secondary" href="{{projectGithub}}">View GitHub repository</a>
+    </div>
+    <ul class="tags" aria-label="Technologies"><li>Verilog HDL</li><li>SystemVerilog</li><li>Vivado 2026.2</li><li>Artix-7</li><li>SECDED</li></ul>
+  </header>
+
+  <div class="metrics">
+    <div><strong>23,552</strong>Exhaustive RTL cases passed</div>
+    <div><strong>+3.722 ns</strong>Setup slack · 100 MHz target</div>
+    <div><strong>119</strong>Slice LUTs · 0.57%</div>
+    <div><strong>223</strong>Slice registers · 0.54%</div>
+  </div>
+
+  <section class="chapter" id="problem">
+    <h2>Protecting stored digital data</h2>
+    <p>A transient bit flip can corrupt a memory word. Ordinary parity can detect some errors, but cannot identify the erroneous bit. Extended Hamming SECDED (Single Error Correction, Double Error Detection) adds redundant bits so the memory can locate and repair a one-bit fault and flag a two-bit fault as uncorrectable.</p>
+    <p>This educational subsystem stores sixteen 8-bit bytes as thirteen-bit codewords: eight data bits, four Hamming parity bits and one overall parity bit. The design illustrates reliability techniques relevant to digital ICs, embedded controllers and protected memory, without requiring a physical FPGA.</p>
+  </section>
+
+  <section class="chapter" id="architecture">
+    <h2>System architecture</h2>
+    <section class="signal-flow" aria-labelledby="flow-title">
+      <h3 id="flow-title">Write, protect, read and repair</h3>
+      <ol class="signal-steps">
+        <li><strong>Input byte</strong><span>8-bit write data</span><i class="signal-link" aria-hidden="true"></i></li>
+        <li><strong>SECDED encoder</strong><span>13-bit protected codeword</span><i class="signal-link" aria-hidden="true"></i></li>
+        <li><strong>Memory array</strong><span>16 × 13 bits · XOR fault injection</span><i class="signal-link" aria-hidden="true"></i></li>
+        <li><strong>SECDED decoder</strong><span>8-bit output · error flags · read scrub</span><i class="signal-link" aria-hidden="true"></i></li>
+      </ol>
+    </section>
+    <div class="steps">
+      <div><h3>Encode</h3><p>Combinational XOR logic computes the four position-based Hamming parity bits and overall even parity. The encoded word is stored at the selected address on a clock edge.</p></div>
+      <div><h3>Inject and decode</h3><p>A controlled thirteen-bit XOR mask flips selected stored bits. The decoder recomputes a four-bit syndrome and overall parity to distinguish the defined fault cases.</p></div>
+      <div><h3>Correct and scrub</h3><p>A correctable read returns the repaired byte and writes the corrected codeword back to memory. An uncorrectable read asserts the error flag, returns an invalid sentinel and leaves the corrupted word unchanged until rewrite.</p></div>
+    </div>
+    <div class="table-scroll">
+      <table class="module-table"><caption>RTL module hierarchy and verification files</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Function</th></tr></thead>
+        <tbody>
+          <tr><td><a href="{{projectGithub}}/blob/main/rtl/ecc_encoder.v">ecc_encoder.v</a></td><td>Combinational extended Hamming (13,8) encoding</td></tr>
+          <tr><td><a href="{{projectGithub}}/blob/main/rtl/ecc_decoder.v">ecc_decoder.v</a></td><td>Syndrome calculation, correction and error classification</td></tr>
+          <tr><td><a href="{{projectGithub}}/blob/main/rtl/siliconshield_lite.v">Protected memory RTL</a></td><td>Synchronous storage, read/write control, injection and scrubbing</td></tr>
+          <tr><td><a href="{{projectGithub}}/blob/main/tb/tb_siliconshield.sv">Exhaustive testbench</a></td><td>Self-checking core and memory verification</td></tr>
+          <tr><td><a href="{{projectGithub}}/blob/main/tb/tb_demo.sv">Demo testbench</a></td><td>Short waveform showing clean, corrected and uncorrectable reads</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pair">
+      <figure class="case-media"><a href="../assets/self-correcting-memory/01-project-sources.webp"><img loading="lazy" src="../assets/self-correcting-memory/01-project-sources.webp" alt="Actual Vivado project manager showing the source hierarchy and successful Tcl project creation"></a><figcaption>Vivado project hierarchy and creation</figcaption></figure>
+      <figure class="case-media"><a href="../assets/self-correcting-memory/02-rtl-schematic.webp"><img loading="lazy" src="../assets/self-correcting-memory/02-rtl-schematic.webp" alt="Actual Vivado elaborated RTL schematic with 386 cells and 867 nets"></a><figcaption>Elaborated RTL schematic · 386 cells, 45 I/O ports, 867 nets</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="verification">
+    <h2>Exhaustive functional verification</h2>
+    <p>The self-checking SystemVerilog testbench tests all 256 possible eight-bit payloads, all 13 single-bit fault positions and all 78 distinct double-bit fault pairs per payload. The expected encoder output is calculated independently. Memory integration tests also check address isolation, reset, command priority, scrubbing and persistent uncorrectable faults.</p>
+    <div class="table-scroll">
+      <table><caption>Measured exhaustive RTL regression</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Passed / total</th></tr></thead>
+        <tbody>
+          <tr><td>Clean codewords</td><td>256 / 256</td></tr>
+          <tr><td>Single-bit corrections</td><td>3,328 / 3,328</td></tr>
+          <tr><td>Double-bit detections</td><td>19,968 / 19,968</td></tr>
+          <tr class="focus"><td>Total word-level cases</td><td><strong>23,552 / 23,552</strong></td></tr>
+          <tr><td>Memory read checks</td><td>2,979</td></tr>
+          <tr><td>Memory writes via helpers</td><td>1,488</td></tr>
+          <tr><td>Injected memory faults via helpers</td><td>1,456</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Vivado XSIM regression completed at 83,106 ns with <strong>ALL TESTS PASSED</strong>. The independent Icarus Verilog CI regression also passed, and a Python mathematical reference verified the SECDED fault model separately.</p>
+    <figure class="case-media"><a href="../assets/self-correcting-memory/03-exhaustive-simulation.webp"><img loading="lazy" src="../assets/self-correcting-memory/03-exhaustive-simulation.webp" alt="Actual Vivado behavioral simulation console with ALL TESTS PASSED and memory helper counts"></a><figcaption>Genuine XSIM exhaustive behavioral simulation and pass marker</figcaption></figure>
+    <div class="links"><a href="{{projectGithub}}/blob/main/results/vivado_verified_results.md">Vivado verification record</a><a href="{{projectGithub}}/blob/main/results/rtl_verification.txt">Icarus simulator output</a><a href="{{projectGithub}}/tree/main/model">Independent Python reference model</a></div>
+  </section>
+
+  <section class="chapter" id="waveform">
+    <h2>Fault injection waveform</h2>
+    <p>The short demonstration stores <code>A5</code> at address 3, flips bits with an injection mask, and checks the returned data and error flags. The genuine Vivado waveform below captures all five read responses.</p>
+    <figure class="case-media"><a href="../assets/self-correcting-memory/04-demo-waveform.webp"><img loading="lazy" src="../assets/self-correcting-memory/04-demo-waveform.webp" alt="Actual Vivado waveform with A5 data, fault masks 0004 and 0014, single and double error flags, and syndromes 3 and 6"></a><figcaption>Original Vivado 2026.2 behavioral waveform · click to enlarge</figcaption></figure>
+    <div class="table-scroll">
+      <table><caption>Observed read responses</caption>
+        <thead><tr><th scope="col">Read edge</th><th scope="col">Data</th><th scope="col">SBE</th><th scope="col">DBE</th><th scope="col">Syndrome</th></tr></thead>
+        <tbody>
+          <tr><td>45 ns · clean</td><td>A5</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>65 ns · corrected</td><td>A5</td><td>1</td><td>0</td><td>3</td></tr>
+          <tr><td>75 ns · scrubbed</td><td>A5</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>95 ns · detected</td><td>00*</td><td>0</td><td>1</td><td>6</td></tr>
+          <tr><td>115 ns · rewritten</td><td>A5</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="context">*With DBE asserted, the zero payload is invalid. SBE = single-bit error corrected; DBE = double-bit error detected under the defined fault model.</p>
+  </section>
+
+  <section class="chapter" id="synthesis">
+    <h2>Artix-7 synthesis and utilization</h2>
+    <p>Vivado 2026.2 successfully synthesized the RTL for <strong>xc7a35tcpg236-1</strong>. The clock constraint is 10 ns (100 MHz target). The small resettable register array stores 208 encoded bits; this is not a claim of mapped block RAM or physical SRAM.</p>
+    <div class="pair">
+      <figure class="case-media"><a href="../assets/self-correcting-memory/05-synthesis-completed.webp"><img loading="lazy" src="../assets/self-correcting-memory/05-synthesis-completed.webp" alt="Actual Vivado synthesis completed dialog"></a><figcaption>Synthesis completed successfully</figcaption></figure>
+      <figure class="case-media"><a href="../assets/self-correcting-memory/06-synthesis-utilization.webp"><img loading="lazy" src="../assets/self-correcting-memory/06-synthesis-utilization.webp" alt="Original Vivado utilization report showing 119 LUTs and 223 registers"></a><figcaption>Vivado synthesis resource utilization</figcaption></figure>
+    </div>
+    <div class="table-scroll">
+      <table><caption>Mapped resource counts</caption>
+        <thead><tr><th scope="col">Resource</th><th scope="col">Used</th><th scope="col">Available</th><th scope="col">Utilization</th></tr></thead>
+        <tbody>
+          <tr><td>Slice LUTs</td><td>119</td><td>20,800</td><td>0.57%</td></tr>
+          <tr><td>Slice registers</td><td>223</td><td>41,600</td><td>0.54%</td></tr>
+          <tr><td>F7 muxes</td><td>26</td><td>16,300</td><td>0.16%</td></tr>
+          <tr><td>F8 muxes</td><td>13</td><td>8,150</td><td>0.16%</td></tr>
+          <tr><td>Bonded IOBs</td><td>45</td><td>106</td><td>42.45%</td></tr>
+          <tr><td>BUFGCTRL</td><td>1</td><td>32</td><td>3.13%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter" id="timing">
+    <h2>Synthesis-stage timing analysis</h2>
+    <p>The synthesis timing summary reports positive setup, hold and pulse-width slack for the supplied 100 MHz core clock constraint. Vivado reported that all user-specified timing constraints were met.</p>
+    <div class="table-scroll">
+      <table><caption>Timing analysis · synthesized design</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr class="focus"><td>Worst setup slack (WNS)</td><td><strong>+3.722 ns</strong></td></tr>
+          <tr><td>Total negative slack (TNS)</td><td>0.000 ns</td></tr>
+          <tr><td>Worst hold slack (WHS)</td><td>+0.590 ns</td></tr>
+          <tr><td>Total hold slack (THS)</td><td>0.000 ns</td></tr>
+          <tr><td>Worst pulse-width slack (WPWS)</td><td>+4.500 ns</td></tr>
+          <tr><td>Setup / hold failing endpoints</td><td>0 / 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="case-media"><a href="../assets/self-correcting-memory/07-timing-summary.webp"><img loading="lazy" src="../assets/self-correcting-memory/07-timing-summary.webp" alt="Original synthesized timing report showing 3.722 ns WNS and 0.590 ns WHS"></a><figcaption>Actual Vivado synthesis timing summary, not post-route timing</figcaption></figure>
+    <p class="context">Timing estimates apply only to the supplied clock constraint. External I/O delays and board pin assignments were not provided; the report shows additional check-timing items. No post-route timing, physical hardware deployment or measured maximum frequency is claimed.</p>
+  </section>
+
+  <section class="chapter">
+    <h2>Scope and next steps</h2>
+    <p>SECDED guarantees correction of one and detection of two bit flips per codeword under the defined fault model. Three or more flips can be miscorrected or missed. Controlled fault injection is a debug feature; a production implementation would require further fault analysis, timing constraint coverage, placement and routing, and hardware validation.</p>
+    <div class="links">
+      <a href="{{projectGithub}}">Complete project repository</a>
+      <a href="{{projectGithub}}/tree/main/docs/screenshots">Original Vivado evidence</a>
+      <a href="{{projectGithub}}/tree/main/scripts">Reproduce in Vivado</a>
+      <a href="{{projectGithub}}/blob/main/docs/VERIFICATION.md">Verification plan</a>
+    </div>
+  </section>
+  <nav class="case-next" aria-label="More projects"><a href="../#projects">All projects</a><a href="cardioedge.html">CardioEdge</a></nav>
+</main>
+<footer class="footer"><div class="wrap"><span>Anish Kuchipudi · {{footerLocation}}</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

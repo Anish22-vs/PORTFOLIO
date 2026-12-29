@@ -108,6 +108,26 @@
       "live": "projects/cardioedge-demo.html"
     },
     {
+      "slug": "self-correcting-memory",
+      "title": "RTL Implementation of a Self-Correcting Memory System",
+      "github": "https://github.com/Anish22-vs/siliconshield-",
+      "accent": "tea",
+      "label": "VLSI · RTL verification · ECC",
+      "result": "23,552/23,552 cases passed",
+      "note": "119 LUTs · 223 registers · 100 MHz target",
+      "description": "Built and verified an 8-bit SECDED-protected memory with fault injection and automatic scrubbing. Vivado synthesis met the 100 MHz clock constraint with +3.722 ns setup slack.",
+      "tools": [
+        "Verilog HDL",
+        "SystemVerilog",
+        "Vivado",
+        "SECDED",
+        "Icarus Verilog"
+      ],
+      "cover": "self-correcting-memory/04-demo-waveform.webp",
+      "featured": true,
+      "year": "2026"
+    },
+    {
       "slug": "bathsafe",
       "live": "https://bathsafe-msdo.vercel.app/",
       "title": "BathSafe",
