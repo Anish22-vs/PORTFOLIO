@@ -1,156 +1,108 @@
-% Compile with pdfLaTeX in Overleaf
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[top=0.35in,bottom=0.40in,left=0.50in,right=0.50in]{geometry}
+\usepackage[margin=0.60in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% Searchable, ATS-friendly PDF text.
 \input{glyphtounicode}
 \pdfgentounicode=1
-
-\definecolor{linkblue}{HTML}{075AA8}
-\hypersetup{
-    colorlinks=true,
-    urlcolor=linkblue,
-    linkcolor=linkblue
-}
-
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\raggedbottom
+\linespread{1.04}
+\urlstyle{same}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{leftmargin=12pt,topsep=2pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
 
-\titleformat{\section}
-  {\large\bfseries}{}{0pt}{}[\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
-
-\setlist[itemize]{
-    label={\textendash},
-    leftmargin=1.25em,
-    topsep=3pt,
-    itemsep=1pt,
-    parsep=0pt,
-    partopsep=0pt
-}
-
-\newcommand{\sep}{\enspace\textbar\enspace}
 \newcommand{\project}[3]{%
-    \par\addvspace{5pt}
-    \textbf{#1}\hfill #3\par
-    \textit{Tech Stack: #2}\par
+  \noindent\textbf{#1}\hfill #2\\
+  \textit{#3}\par
 }
+
+% Original vector contact icons, retained from the previous resume.
+\newcommand{\resumeicon}[2]{\leavevmode\hbox to #1bp{\pdfliteral{q 0 g #2 f Q}\hss}\hspace{0.32em}}
+\newcommand{\iconphone}{\resumeicon{9.538}{9.196 7.856 m 7.268 8.303 l 7.059 8.351 6.840 8.246 6.755 8.047 c 5.862 5.966 l 5.786 5.785 5.842 5.567 5.995 5.444 c 7.116 4.522 l 6.451 3.097 5.282 1.919 3.828 1.235 c 2.907 2.365 l 2.784 2.518 2.565 2.565 2.385 2.489 c 0.314 1.596 l 0.114 1.510 0.000 1.292 0.048 1.083 c 0.494 -0.845 l 0.542 -1.045 0.722 -1.188 0.931 -1.188 c 5.681 -1.188 9.538 2.660 9.538 7.419 c 9.538 7.628 9.396 7.809 9.196 7.856 c h}}
+\newcommand{\iconmail}{\resumeicon{9.500}{9.319 4.769 m 8.901 4.446 8.350 4.037 6.460 2.660 c 6.080 2.384 5.415 1.767 4.750 1.776 c 4.095 1.776 3.429 2.375 3.040 2.660 c 1.149 4.037 0.598 4.446 0.181 4.769 c 0.104 4.826 0.000 4.778 0.000 4.683 c 0.000 0.893 l 0.000 0.399 0.399 -0.000 0.893 -0.000 c 8.607 -0.000 l 9.101 -0.000 9.500 0.399 9.500 0.893 c 9.500 4.683 l 9.500 4.778 9.396 4.826 9.319 4.769 c h 4.750 2.375 m 5.177 2.365 5.795 2.916 6.108 3.144 c 8.569 4.930 8.759 5.082 9.329 5.529 c 9.434 5.614 9.500 5.748 9.500 5.880 c 9.500 6.232 l 9.500 6.726 9.101 7.125 8.607 7.125 c 0.893 7.125 l 0.399 7.125 0.000 6.726 0.000 6.232 c 0.000 5.880 l 0.000 5.748 0.066 5.614 0.171 5.529 c 0.741 5.082 0.931 4.930 3.391 3.144 c 3.705 2.916 4.322 2.365 4.750 2.375 c h}}
+\newcommand{\iconlinkedin}{\resumeicon{8.312}{1.862 -0.004 m 1.862 5.544 l 0.133 5.544 l 0.133 -0.004 l 1.862 -0.004 l h 0.997 6.308 m 1.548 6.308 1.995 6.764 1.995 7.315 c 1.995 7.866 1.548 8.313 0.997 8.313 c 0.447 8.313 0.000 7.866 0.000 7.315 c 0.000 6.764 0.447 6.308 0.997 6.308 c h 8.312 -0.004 m 8.312 3.046 l 8.312 4.537 7.999 5.687 6.251 5.687 c 5.415 5.687 4.845 5.221 4.617 4.784 c 4.588 4.784 l 4.588 5.544 l 2.935 5.544 l 2.935 -0.004 l 4.665 -0.004 l 4.665 2.742 l 4.665 3.464 4.797 4.167 5.691 4.167 c 6.574 4.167 6.593 3.340 6.593 2.694 c 6.593 -0.004 l 8.312 -0.004 l h}}
+\newcommand{\icongithub}{\resumeicon{9.205}{3.078 0.943 m 3.078 0.981 3.030 1.019 2.973 1.010 c 2.916 1.010 2.878 0.981 2.878 0.943 c 2.878 0.905 2.926 0.867 2.983 0.877 c 3.040 0.877 3.078 0.905 3.078 0.943 c h 2.499 1.029 m 2.489 0.991 2.527 0.943 2.584 0.934 c 2.631 0.915 2.688 0.934 2.698 0.972 c 2.707 1.010 2.669 1.048 2.612 1.067 c 2.565 1.076 2.508 1.067 2.499 1.029 c h 3.325 1.057 m 3.268 1.048 3.230 1.000 3.239 0.962 c 3.249 0.924 3.287 0.905 3.344 0.915 c 3.401 0.924 3.439 0.962 3.429 1.000 c 3.420 1.038 3.382 1.067 3.325 1.057 c h 4.541 8.161 m 1.966 8.161 0.000 6.214 0.000 3.639 c 0.000 1.579 1.292 -0.178 3.144 -0.795 c 3.382 -0.833 3.467 -0.700 3.467 -0.577 c 3.467 -0.463 3.458 0.174 3.458 0.563 c 3.458 0.563 2.166 0.288 1.890 1.114 c 1.890 1.114 1.681 1.655 1.377 1.797 c 1.377 1.797 0.950 2.091 1.406 2.082 c 1.406 2.082 1.862 2.044 2.118 1.607 c 2.527 0.896 3.201 1.095 3.467 1.219 c 3.505 1.512 3.638 1.721 3.771 1.844 c 2.736 1.958 1.681 2.101 1.681 3.886 c 1.681 4.399 1.824 4.656 2.118 4.979 c 2.071 5.102 1.919 5.596 2.175 6.242 c 2.565 6.366 3.448 5.739 3.448 5.739 c 3.819 5.843 4.218 5.900 4.617 5.900 c 5.016 5.900 5.415 5.843 5.785 5.739 c 5.785 5.739 6.669 6.366 7.059 6.242 c 7.315 5.596 7.153 5.102 7.106 4.979 c 7.400 4.646 7.591 4.399 7.591 3.886 c 7.591 2.101 6.498 1.958 5.462 1.844 c 5.633 1.702 5.776 1.418 5.776 0.981 c 5.776 0.354 5.766 -0.415 5.766 -0.567 c 5.766 -0.691 5.852 -0.833 6.089 -0.795 c 7.942 -0.178 9.205 1.579 9.205 3.639 c 9.205 6.214 7.115 8.161 4.541 8.161 c h 1.805 1.768 m 1.776 1.749 1.786 1.711 1.814 1.674 c 1.843 1.645 1.881 1.626 1.909 1.655 c 1.938 1.674 1.928 1.711 1.900 1.749 c 1.871 1.778 1.833 1.797 1.805 1.768 c h 1.605 1.920 m 1.596 1.892 1.605 1.863 1.643 1.844 c 1.672 1.825 1.720 1.825 1.729 1.854 c 1.738 1.882 1.720 1.911 1.681 1.930 c 1.643 1.939 1.615 1.939 1.605 1.920 c h 2.204 1.256 m 2.175 1.228 2.194 1.181 2.232 1.143 c 2.271 1.105 2.318 1.095 2.346 1.124 c 2.375 1.152 2.365 1.200 2.328 1.237 c 2.289 1.275 2.232 1.285 2.204 1.256 c h 1.995 1.531 m 1.966 1.512 1.966 1.455 1.995 1.418 c 2.023 1.380 2.071 1.361 2.099 1.380 c 2.128 1.408 2.128 1.455 2.099 1.493 c 2.071 1.531 2.023 1.560 1.995 1.531 c h}}
+\newcommand{\iconglobe}{\resumeicon{9.205}{6.241 5.339 m 5.975 6.992 5.339 8.160 4.598 8.160 c 3.857 8.160 3.230 6.992 2.964 5.339 c 6.241 5.339 l h 2.822 3.563 m 2.822 3.154 2.841 2.755 2.878 2.375 c 6.317 2.375 l 6.355 2.755 6.384 3.154 6.384 3.563 c 6.384 3.971 6.355 4.370 6.317 4.750 c 2.878 4.750 l 2.841 4.370 2.822 3.971 2.822 3.563 c h 8.845 5.339 m 8.312 6.602 7.239 7.581 5.909 7.970 c 6.365 7.343 6.678 6.393 6.840 5.339 c 8.845 5.339 l h 3.287 7.970 m 1.966 7.581 0.893 6.602 0.361 5.339 c 2.365 5.339 l 2.527 6.393 2.831 7.343 3.287 7.970 c h 9.044 4.750 m 6.916 4.750 l 6.954 4.360 6.973 3.961 6.973 3.563 c 6.973 3.163 6.954 2.764 6.916 2.375 c 9.044 2.375 l 9.148 2.755 9.205 3.154 9.205 3.563 c 9.205 3.971 9.148 4.370 9.044 4.750 c h 2.223 3.563 m 2.223 3.961 2.251 4.360 2.289 4.750 c 0.161 4.750 l 0.057 4.370 0.000 3.971 0.000 3.563 c 0.000 3.154 0.057 2.755 0.161 2.375 c 2.289 2.375 l 2.251 2.764 2.223 3.163 2.223 3.563 c h 2.964 1.785 m 3.230 0.131 3.857 -1.039 4.598 -1.039 c 5.339 -1.039 5.975 0.131 6.241 1.785 c 2.964 1.785 l h 5.918 -0.849 m 7.239 -0.459 8.312 0.521 8.845 1.785 c 6.840 1.785 l 6.678 0.730 6.374 -0.221 5.918 -0.849 c h 0.361 1.785 m 0.893 0.521 1.957 -0.459 3.287 -0.849 c 2.831 -0.221 2.527 0.730 2.365 1.785 c 0.361 1.785 l h}}
 
 \begin{document}
 
-% -------------------- HEADER --------------------
-
 \begin{center}
-    {\fontsize{25}{29}\selectfont\bfseries Kuchipudi Anish}\\[5pt]
-    {\small
-    \href{mailto:anishkuchipudi@gmail.com}{anishkuchipudi@gmail.com}
-    \sep \href{tel:+916303843416}{+91 63038 43416}
-    \sep \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{LinkedIn}
-    \sep \href{https://github.com/Anish22-vs}{GitHub}
-    \sep \href{https://anish-kuchipudi-portfolio.vercel.app/}{Portfolio}}\\[2pt]
-    {\small Guntur, Andhra Pradesh, India}
+  {\LARGE\bfseries KUCHIPUDI ANISH}\\[3pt]
+  Guntur, Andhra Pradesh, India --- 
+  \href{tel:+916303843416}{\iconphone +91 63038 43416} ---
+  \href{mailto:anishkuchipudi@gmail.com}{\iconmail anishkuchipudi@gmail.com}\\[2pt]
+  \href{https://www.linkedin.com/in/anish-kuchipudi-197359349/}{\iconlinkedin LinkedIn}
+  \quad---\quad
+  \href{https://github.com/Anish22-vs}{\icongithub GitHub}
+  \quad---\quad
+  \href{https://anish-kuchipudi-portfolio.vercel.app/}{\iconglobe Portfolio}
 \end{center}
-\vspace{-8pt}
+\vspace{-5pt}
 
-% -------------------- SUMMARY --------------------
-
-\section*{Summary}
-Third-year ECE undergraduate (\textbf{CGPA 7.6/10}) at SRM University-AP,
-specializing in VLSI Design. Skilled in Verilog RTL design, self-checking
-testbenches, microcontroller programming and embedded IoT. Seeking internships
-in VLSI design, RTL verification and embedded systems.
-
-% -------------------- EDUCATION --------------------
+\section*{Professional Summary}
+B.Tech ECE student specializing in VLSI Design with hands-on experience in RTL design, verification and FPGA-targeted synthesis. Seeking Summer 2027 semiconductor internships.
 
 \section*{Education}
-\textbf{B.Tech in Electronics and Communication Engineering}
-\hfill Expected 2028\\
-SRM University-AP, Amaravati \hfill \textbf{CGPA: 7.6/10}\\
-Specialization: VLSI Design
+\textbf{SRM University-AP}, Amaravati, India \hfill 2024--2028 (Expected)\\
+B.Tech in Electronics and Communication Engineering (VLSI Design)
+\hfill CGPA: \textbf{7.6/10}
 
-% -------------------- SKILLS --------------------
-
-\section*{Skills}
-\textbf{VLSI:} Verilog HDL, Verilog RTL, Self-checking Testbenches\\[3pt]
-\textbf{Embedded Systems:} Arduino Uno, ESP32, Raspberry Pi, Sensor Interfacing, I2C\\[3pt]
-\textbf{Programming:} C, Embedded C++, Python\\[3pt]
-\textbf{Tools:} Xilinx Vivado, Icarus Verilog, Cadence (Basic), Arduino IDE
-
-% -------------------- PROJECTS --------------------
+\section*{Technical Skills}
+\textbf{Digital Design:} Verilog HDL, RTL Design, Combinational and Sequential Logic\\
+\textbf{Verification:} Self-checking Testbenches, RTL Simulation, Waveform Debugging\\
+\textbf{Tools:} Xilinx Vivado, Icarus Verilog, Synthesis\\
+\textbf{Programming:} Python, C++, Git/GitHub
 
 \section*{Projects}
+\project{RTL Implementation of a Self-Correcting Memory System}
+{\href{https://github.com/Anish22-vs/siliconshield-}{GitHub}}
+{Verilog HDL, SystemVerilog, Xilinx Vivado, Icarus Verilog}
+\begin{itemize}
+  \item Designed an \textbf{8-bit SECDED memory} with fault injection and scrubbing; passed \textbf{23,552/23,552} self-checking RTL tests.
+  \item Artix-7 synthesis: \textbf{119 LUTs, 223 registers, 100 MHz target, +3.722 ns WNS} (pre-route timing).
+\end{itemize}
+\vspace{5pt}
 
-\project
-{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/hardware-tea.html}{Hardware TEA Encryption Core}}
-{Verilog RTL, Xilinx Vivado, Icarus Verilog}
+\project{CardioEdge -- FPGA-Targeted ECG Signal Processing}
+{\href{https://github.com/Anish22-vs/CARDIOEDGE}{GitHub} $|$ \href{https://anish-kuchipudi-portfolio.vercel.app/projects/cardioedge-demo.html}{Live App}}
+{Verilog HDL, Vivado, Artix-7, Python, MIT-BIH ECG Data}
+\begin{itemize}
+  \item Designed a \textbf{16-bit ECG datapath} with R-peak detection; matched \textbf{13/13 beats} in a 10-second RTL simulation.
+  \item Artix-7 place-and-route: \textbf{20 MHz target, +1.618 ns WNS, 807 LUTs, 247 registers}.
+\end{itemize}
+\vspace{5pt}
+
+\project{Tiny Encryption Algorithm (TEA) -- RTL Core}
 {\href{https://github.com/Anish22-vs/verilog-tea-encryption}{GitHub}}
+{Verilog HDL, RTL, FSM, Icarus Verilog, Xilinx Vivado}
 \begin{itemize}
-    \item Co-designed a \textbf{64-bit} encryption/decryption core with a
-    \textbf{128-bit} key using a \textbf{three-state FSM} and an
-    iterative datapath across \textbf{32 iterations}.
-    \item Resolved a decryption sum-update mismatch and verified the
-    reference ciphertext and recovered plaintext using a self-checking testbench.
+  \item Designed a \textbf{64-bit TEA encryption/decryption core} with a 128-bit key and FSM control.
+  \item Completed \textbf{32 rounds} plus one completion cycle; passed \textbf{2/2} RTL verification checks.
 \end{itemize}
 
-\project
-{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/bathsafe.html}{BathSafe -- Embedded IoT Safety System}}
-{Arduino Uno, Raspberry Pi, Embedded C++, Python}
-{\href{https://github.com/Anish22-vs/BATHSAFE-}{GitHub}
-\sep \href{https://bathsafe-msdo.vercel.app/}{Live Application}}
+\textit{FPGA results are tool-only; no physical FPGA deployment.}
+
+\section*{Research Experience}
+\textbf{Summer Research Intern -- SRM University-AP} \hfill May--Aug 2026\\
+\textit{Multilevel Thresholding of Crop Images (RMCE \& CHIO)}
+\hfill \href{https://github.com/Anish22-vs/Multilevel-Thresholding-of-Crop-Images-Using-RMCE-and-CHIO}{GitHub}
 \begin{itemize}
-    \item Integrated \textbf{four sensors} (PIR, ultrasonic, sound and DHT11)
-    for doorway detection, environmental monitoring and a
-    \textbf{15-minute} safety check-in.
-    \item Implemented a Raspberry Pi Python gateway using USB serial at
-    \textbf{115,200 baud} and validated backend acknowledgements for
-    \textbf{five event types}, including simulated CO alerts.
+  \item Compared RMCE and CHIO crop segmentation in Python/MATLAB using \textbf{PSNR, SSIM and runtime}.
 \end{itemize}
-
-\project
-{\href{https://anish-kuchipudi-portfolio.vercel.app/projects/smart-motor.html}{Smart Motor Monitor -- Fault Detection and Control}}
-{ESP32, Embedded C++, INA219, MPU6050, DHT11}
-{\href{https://github.com/Anish22-vs/Smart-Motor-IoT}{GitHub}}
-\begin{itemize}
-    \item Developed an ESP32-based system to detect \textbf{three fault conditions}
-    (overload, vibration and overheating) using current, acceleration and temperature sensors.
-    \item Demonstrated live telemetry, fault alerts and wireless relay control,
-    detecting motor stall at \textbf{130 mA}.
-\end{itemize}
-
-% -------------------- EXPERIENCE --------------------
-
-\section*{Experience}
-\textbf{Research Intern -- Image Processing} \hfill \textbf{Summer 2026}\\
-\textit{SRM University-AP \sep Faculty Mentor: Dr. Arun Kumar Yadav}\\
-\href{https://anish-kuchipudi-portfolio.vercel.app/projects/crop-thresholding.html}
-{Multilevel Thresholding of Crop Images -- R-MCE and CHIO}
-\hfill \href{https://github.com/Anish22-vs/Multilevel-Thresholding-of-Crop-Images-Using-RMCE-and-CHIO}{GitHub}\\
-\textit{Tech Stack: Python, MATLAB, NumPy, scikit-image}
-\begin{itemize}
-    \item Co-developed a crop image segmentation pipeline using Recursive Minimum
-    Cross Entropy (R-MCE) and Coronavirus Herd Immunity Optimizer (CHIO).
-    \item Evaluated segmentation using \textbf{PSNR, SSIM and computational runtime}
-    on wheat and banana-leaf images.
-\end{itemize}
-
-% -------------------- CERTIFICATIONS --------------------
 
 \section*{Certifications}
-\href{https://sandbox.omacs.in/verify_certificate?cert_id=UZDY9F8UWCDU}{\textbf{Basics of AI and ML Lab}} -- OMACS Technocraft\\[3pt]
-\href{https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5bd9ed91-bb40-4dd5-9214-b4c49333c3f2}{\textbf{Simulink Onramp}}
-\sep \href{https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5670f965-0795-45cd-9fa3-6094665c0b53}{\textbf{Control Design Onramp with Simulink}} -- MathWorks
+\textbf{MathWorks:} Simulink Onramp; Control Design Onramp with Simulink
 
-% -------------------- LANGUAGES --------------------
-
-\section*{Languages}
-Telugu, English, Hindi
+\section*{Achievements}
+\textbf{Hack With Hyderabad 2026 -- National Finalist}
+\hfill \href{https://github.com/Scartrace/scartrace}{GitHub} $|$ \href{https://scartrace.vercel.app/}{Live App}\\
+Co-developed ScarTrace; selected among the \textbf{Top 20 teams} from \textbf{22,000 participants}.
 
 \end{document}
