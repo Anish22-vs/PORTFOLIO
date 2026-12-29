@@ -50,14 +50,14 @@ function projectCard(project) {
   const fields = { ...project, github: https(project.github), route: 'projects/' + project.slug + '.html' };
   return render(`
 <article class="card" data-project-card="{{slug}}">
-  <a class="result-preview {{accent}}" href="{{route}}" aria-label="Case study for {{title}}">
-    <span class="result-label">{{label}}</span>
-    <strong>{{result}}</strong>
-    <span class="result-note">{{note}}</span>
-  </a>
   <div class="card-body">
-    <h4>{{title}}</h4>
+    <h4 class="project-card-title"><a class="project-title-link" href="{{route}}">{{title}}</a></h4>
+    <p class="card-domain">{{label}}</p>
     <p class="card-text">{{description}}</p>
+    <div class="project-evidence {{accent}}" aria-label="Project result">
+      <strong>{{result}}</strong>
+      <span class="result-note">{{note}}</span>
+    </div>
     <ul class="tags" aria-label="Technologies"><!-- content:technologies --></ul>
     <div class="card-actions">
       <a href="{{route}}" aria-label="Read case study for {{title}}">Case study</a>

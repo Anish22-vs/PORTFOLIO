@@ -422,8 +422,8 @@
 
 /* Stretch each existing case-study link across its own project card. */
 .projects [data-project-card] { position: relative; isolation: isolate; }
-.projects [data-project-card] > .result-preview { position: static; }
-.projects [data-project-card] > .result-preview::after {
+.projects [data-project-card] .project-title-link { position: static; }
+.projects [data-project-card] .project-title-link::after {
   content: "";
   position: absolute;
   inset: 0;

@@ -37,6 +37,8 @@
   "achievements": [],
   "toolStrip": [
     "Verilog RTL",
+    "SystemVerilog",
+    "RTL simulation",
     "Vivado",
     "Icarus Verilog",
     "Embedded C++",
@@ -48,13 +50,34 @@
   ],
   "skills": [
     {
-      "title": "RTL & verification",
+      "title": "RTL Design",
       "tools": [
         "Verilog HDL",
         "FSM design",
+        "Fixed-point arithmetic",
+        "Error correction (SECDED)"
+      ]
+    },
+    {
+      "title": "RTL Simulation & Verification",
+      "tools": [
+        "RTL simulation",
+        "SystemVerilog testbenches",
         "Self-checking testbenches",
-        "Vivado",
+        "Fault injection",
+        "Waveform analysis",
+        "Vivado XSIM",
         "Icarus Verilog"
+      ]
+    },
+    {
+      "title": "FPGA Synthesis & Timing Analysis",
+      "tools": [
+        "Vivado",
+        "Artix-7 synthesis",
+        "Static timing analysis (STA)",
+        "Resource utilization analysis",
+        "XDC clock constraints"
       ]
     },
     {
@@ -121,6 +144,7 @@
       "tools": [
         "Verilog HDL",
         "SystemVerilog",
+        "RTL simulation",
         "Vivado",
         "SECDED",
         "Icarus Verilog"
