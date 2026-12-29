@@ -21,7 +21,7 @@ The live portfolio is [anish-kuchipudi-portfolio.vercel.app](https://anish-kuchi
 
 Update `content/portfolio.json` through GitHub or a connected coding assistant. The homepage uses the `profile` summary and contact fields, `education.cgpa` for the education entry, and the `skills` and `toolStrip` lists for the two skills displays. Use entries with `date`, `period`, `title`, and `description` in `research`, `internships`, or `achievements`. An optional `link` has `url` and `label` fields.
 
-To add a project, choose a unique lowercase hyphenated `slug` in `projects`, then add a matching page at `site/projects/<slug>.html`. Copy an existing case-study layout and keep its `{{projectGithub}}` placeholder so the repository URL is maintained once in the JSON. Update any case-study navigation when adding a new page. Project images live under `site/assets/`.
+To add a project, choose a unique lowercase hyphenated `slug` in `projects`, set its `category` to `vlsi`, `embedded`, or `other`, then add a matching page at `site/projects/<slug>.html`. For other projects, use the `label` to name the specific domain. Copy an existing case-study layout and keep its `{{projectGithub}}` placeholder so the repository URL is maintained once in the JSON. Update any case-study navigation when adding a new page. Project images live under `site/assets/`.
 
 To add a certification, copy a card in `content/certifications.html` and update its title, issuer, visible date, and machine-readable `datetime`. Include a public issuer verification link. Store any approved preview under `site/assets/` and use a relative image path. Leave existing credentials in place unless asked to change them.
 

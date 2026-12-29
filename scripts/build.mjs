@@ -56,7 +56,7 @@ function projectCard(project) {
     <span class="result-note">{{note}}</span>
   </a>
   <div class="card-body">
-    <h3>{{title}}</h3>
+    <h4>{{title}}</h4>
     <p class="card-text">{{description}}</p>
     <ul class="tags" aria-label="Technologies"><!-- content:technologies --></ul>
     <div class="card-actions">
@@ -71,6 +71,31 @@ function projectCard(project) {
 });
 }
 
+const projectCategories = [
+  { id: 'vlsi', title: 'VLSI Design & Verification' },
+  { id: 'embedded', title: 'Embedded Systems' },
+  { id: 'other', title: 'Other Projects' }
+];
+
+function projectGroups(projects) {
+  for (const project of projects) {
+    if (!projectCategories.some(({ id }) => id === project.category)) {
+      throw new Error('Invalid project category for ' + project.slug + ': ' + project.category);
+    }
+  }
+  return projectCategories.map(({ id, title }) => {
+    const group = projects.filter(project => project.category === id);
+    if (!group.length) return '';
+    return render(`
+<section class="project-group" aria-labelledby="project-category-{{id}}">
+  <h3 class="project-group-title" id="project-category-{{id}}">{{title}}</h3>
+  <div class="projects">
+    <!-- content:cards -->
+  </div>
+</section>`.trim(), { id, title }, { cards: group.map(projectCard).join('\n') });
+  }).filter(Boolean).join('\n');
+}
+
 const { profile, education, research, internships, achievements, projects, toolStrip, skills } = data;
 https(profile.github);
 https(profile.linkedin);
@@ -83,7 +108,7 @@ const educationEntry = {
 const content = {
   tools: items(toolStrip),
   timeline: [...research, ...internships, ...achievements, educationEntry].map(timelineEntry).join('\n'),
-  projects: projects.map(projectCard).join('\n'),
+  projects: projectGroups(projects),
   skills: skills.map(({ title, tools }) => render(
     '<article class="skills"><h3>{{title}}</h3><ul class="tags" aria-label="Technologies"><!-- content:tools --></ul></article>',
     { title },

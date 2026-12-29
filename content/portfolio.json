@@ -89,6 +89,7 @@
   "projects": [
     {
       "slug": "cardioedge",
+      "category": "vlsi",
       "title": "CardioEdge",
       "github": "https://github.com/Anish22-vs/CARDIOEDGE",
       "accent": "tea",
@@ -109,6 +110,7 @@
     },
     {
       "slug": "self-correcting-memory",
+      "category": "vlsi",
       "title": "RTL Implementation of a Self-Correcting Memory System",
       "github": "https://github.com/Anish22-vs/siliconshield-",
       "accent": "tea",
@@ -129,6 +131,7 @@
     },
     {
       "slug": "bathsafe",
+      "category": "embedded",
       "live": "https://bathsafe-msdo.vercel.app/",
       "title": "BathSafe",
       "github": "https://github.com/Anish22-vs/BATHSAFE-",
@@ -150,10 +153,11 @@
     },
     {
       "slug": "scartrace",
+      "category": "other",
       "title": "ScarTrace",
       "github": "https://github.com/Scartrace/scartrace",
       "accent": "learnwise",
-      "label": "National finalist · Agentic AI",
+      "label": "Agentic AI · Semiconductor supply chain",
       "result": "25/25 expected verdicts matched",
       "note": "Synthetic calibration · 5 specialist agents",
       "description": "Developed a five-agent semiconductor risk platform that matched 25/25 synthetic test verdicts. Top 50 team at Hack With Hyderabad.",
@@ -171,6 +175,7 @@
     },
     {
       "slug": "hardware-tea",
+      "category": "vlsi",
       "title": "TEA Encryption Core",
       "github": "https://github.com/Anish22-vs/hardware-tea-encryption",
       "accent": "tea",
@@ -186,6 +191,7 @@
     },
     {
       "slug": "smart-motor",
+      "category": "embedded",
       "title": "Smart Motor",
       "github": "https://github.com/Anish22-vs/smart-motor-iot",
       "accent": "motor",
@@ -201,6 +207,7 @@
     },
     {
       "slug": "arduino-motion-alert",
+      "category": "embedded",
       "title": "Service Counter Alert",
       "github": "https://github.com/Anish22-vs/arduino-projects",
       "accent": "arduino",
@@ -218,6 +225,7 @@
     },
     {
       "slug": "crop-thresholding",
+      "category": "other",
       "title": "Crop Image Thresholding",
       "github": "https://github.com/Anish22-vs/rmce-chio-crop-thresholding",
       "accent": "crop",
@@ -233,10 +241,11 @@
     },
     {
       "slug": "learnwise",
+      "category": "other",
       "title": "Learnwise",
       "github": "https://github.com/Anish22-vs/PERSONALIZED-LEARNING-",
       "accent": "learnwise",
-      "label": "Software · Adaptive learning",
+      "label": "Educational software · Adaptive learning",
       "result": "Adaptive practice",
       "note": "From course PDFs to timed quizzes",
       "description": "Combined Classroom assignments, Drive PDFs and adaptive practice. Synthetic tests showed a 16% reduction in Brier score.",
@@ -251,10 +260,11 @@
     },
     {
       "slug": "pid-controller",
+      "category": "other",
       "title": "DC Motor Speed Control",
       "github": "https://github.com/Anish22-vs/PID-CONTROLLER-",
       "accent": "motor",
-      "label": "Control systems",
+      "label": "Control systems · Simulation",
       "result": "PID speed tracking",
       "note": "Small overshoot, settles near the target",
       "description": "Modeled a DC motor in Simulink and simulated how PID feedback tracks a target speed.",
@@ -267,10 +277,11 @@
     },
     {
       "slug": "socket-programming",
+      "category": "other",
       "title": "Socket Programming",
       "github": "https://github.com/Anish22-vs/SOCKET-PROGRAMMING-",
       "accent": "learnwise",
-      "label": "Networking · Python",
+      "label": "Computer networking · Python",
       "result": "TCP & UDP",
       "note": "Local message exchange and threaded clients",
       "description": "Built TCP and UDP examples and a threaded TCP server that handles multiple clients concurrently.",
