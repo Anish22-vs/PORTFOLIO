@@ -373,13 +373,54 @@
 
 /* Hack With Hyderabad */
 
-.hero-inner .finalist{position:relative;overflow:hidden;max-width:100%;font-size:clamp(10px,2.65vw,14px);min-height:40px;padding:8px 16px!important;background:#baff6810;border-color:#b9e98340!important;justify-content:center}
-.finalist svg{flex:none;width:19px;height:19px}
-@media(prefers-reduced-motion:no-preference){
-.finalist:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#e3ffa938,transparent 65%);transform:translateX(-110%);animation:glint3 6s 1s infinite;pointer-events:none}
-.finalist svg{animation:cup3 6s 1s infinite;transform-origin:50% 85%}
-@keyframes glint3{25%,100%{transform:translateX(110%)}}
-@keyframes cup3{0%,18%,100%{transform:none}6%{transform:rotate(-12deg) scale(1.14);filter:drop-shadow(0 0 5px var(--accent))}12%{transform:rotate(9deg)}}
+.hero-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem .55rem;
+  max-width: 100%;
+  margin-top: .65rem;
+}
+.internship-status, .hero-statuses .finalist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 1.75rem;
+  padding: .25rem .65rem;
+  border: 1px solid #3c4934;
+  border-radius: 99px;
+  font-size: .75rem;
+  font-weight: 550;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.internship-status {
+  color: var(--accent);
+  background: #202b19;
+}
+.availability-dot {
+  flex: none;
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hero-statuses .finalist {
+  border-color: #343a34;
+  background: #161a17;
+  color: #c5cbbf;
+  text-decoration: none;
+}
+.hero-statuses .finalist svg { flex: none; width: .78rem; height: .78rem; color: var(--accent); }
+.hero-statuses .finalist:hover, .hero-statuses .finalist:focus-visible { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 360px) {
+  .hero-statuses { gap: .35rem; }
+  .internship-status, .hero-statuses .finalist { padding-inline: .5rem; font-size: .7rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes cup3 { 0%,18%,100% { transform:none } 6% { transform:rotate(-12deg) scale(1.14); filter:drop-shadow(0 0 5px var(--accent)) } 12% { transform:rotate(9deg) } }
 }
 
 .finalist-card {
