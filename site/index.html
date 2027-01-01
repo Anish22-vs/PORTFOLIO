@@ -56,7 +56,10 @@
   <section class="hero" id="home" aria-labelledby="name">
     <div class="wrap hero-inner">
       <p class="hero-education">{{discipline}}</p>
-      <a class="kicker finalist" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:40px;padding:5px 12px;margin:10px 0" href="#achievements"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M7 21h10"/></svg>Hack With Hyderabad · National Finalist</a>
+      <div class="hero-statuses" aria-label="Availability and achievement">
+        <span class="internship-status"><span class="availability-dot" aria-hidden="true"></span>Open to internships</span>
+        <a class="finalist" href="#achievements" aria-label="Hack With Hyderabad — National Finalist" title="Hack With Hyderabad"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M7 21h10"/></svg>National Finalist</a>
+      </div>
       <h1 id="name">Anish <span>Kuchipudi</span></h1>
       <p class="hero-location"><span>{{university}}</span><span class="hero-location-divider" aria-hidden="true">·</span><span>{{location}}</span></p>
       <p class="role">{{role}}</p>
